@@ -1,0 +1,28 @@
+@startuml
+title Einfacher PHP-Container
+
+actor "Benutzer" as User
+component "Webbrowser" as WB
+
+package "Docker Host" as host {
+	node "Container" as C1 {
+		portin ":8000" as p1
+		component "HTTP-Server mit PHP"  <<image:php:8.5-apache>> #62db72ff {
+			portin ":80" as p2
+			database "sieht lokalen Mount:\n/var/www/html/" as PU 
+		}
+	}
+}
+
+database "lokaler Folder\nz.B. C:/data/mypage/" as DB
+PU -down-> DB : "Bind Mount: Lesezugriff"
+
+note top of host
+	Der Host verwaltet die Container
+	und schottet den Netzwerkverkehr ab.
+end note
+
+User -right-> WB : "öffnet URL"
+WB --> p1 : "HTTP-Anfrage"
+p1 -right-> p2 : "Port-Weiterleitung"
+@enduml

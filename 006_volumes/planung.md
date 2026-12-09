@@ -40,14 +40,10 @@ Einheit 1
 | 10min | 2. Experiment zum Einstieg: Container nun MIT Persistenz, siehe Folien     | zusammen                   |
 | 45min | Moodle-Aufgaben:                                                           | Einzelarb, Selbst., Moodle |
 |       | Erstellen MySQL-Container mit DB + PHPMyAdmin                              | Einzel, zusammen           |
-|       | Am SChluss der Lektion Stand abfragen, ev. in nächster Lekton weiterfahren |                            |
+|       | Am Schluss der Lektion Stand abfragen, ev. in nächster Lekton weiterfahren |                            |
 
 Einheit 2
 Thema: Volume für Entwicklung
 Thema: Zugriff auf Storage von anderen Containern aus, Backup
-
-| Dauer | Task | Sozform |
-| ----- | ---- | ------- |
-
 
 

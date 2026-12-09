@@ -1,0 +1,74 @@
+@startuml MySQL phpMyAdmin Architektur
+
+!define LIGHTBLUE #E3F2FD
+!define LIGHTGREEN #E8F5E9
+!define LIGHTYELLOW #FFF9C4
+
+skinparam rectangle {
+    BackgroundColor LIGHTBLUE
+    BorderColor #1976D2
+}
+
+skinparam database {
+    BackgroundColor LIGHTYELLOW
+    BorderColor #F57C00
+}
+
+skinparam component {
+    BackgroundColor LIGHTGREEN
+    BorderColor #388E3C
+}
+
+actor "Client\n(Browser)" as client
+
+package "Docker Host" {
+    
+    rectangle "Port 8080" as port8080
+    
+    package "mysql-net\n(Docker Network)" {
+        
+        component "phpMyAdmin\nContainer" as pma {
+            port "80" as pma_port
+        }
+        
+        component "MySQL Server\nContainer" as mysql {
+            port "3306" as mysql_port
+        }
+        
+    }
+    
+    database "mysql-data\n(Managed Volume)" as vol_mysql
+    database "phpmyadmin-sessions\n(Managed Volume)" as vol_pma
+    
+}
+
+client -down-> port8080 : HTTP Request\n(http://localhost:8080)
+port8080 -down-> pma_port : Port Mapping\n8080:80
+pma -right-> mysql : SQL Queries\n(Port 3306)
+mysql -down-> vol_mysql : Persistiert\nDatenbank-Daten
+pma -down-> vol_pma : Persistiert\nSession-Daten
+
+note right of mysql
+  Container: mysql-server
+  Image: mysql:8.0
+  Umgebungsvariablen:
+  - MYSQL_ROOT_PASSWORD
+  - MYSQL_DATABASE
+  - MYSQL_USER
+  - MYSQL_PASSWORD
+end note
+
+note left of pma
+  Container: phpmyadmin
+  Image: phpmyadmin:latest
+  Umgebungsvariablen:
+  - PMA_HOST=mysql-server
+  - PMA_PORT=3306
+end note
+
+note bottom of vol_mysql
+  Volume speichert:
+  /var/lib/mysql
+end note
+
+@enduml

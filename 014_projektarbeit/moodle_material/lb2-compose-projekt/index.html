@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Projekt mit Docker-Compose &lpar;LBV 50&percnt;&rpar;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="projekt-mit-docker-compose-lbv-50">Projekt mit Docker-Compose (LBV 50%)</h1>
+<h2 id="ziel">Ziel</h2>
+<p>Sie erstellen in den nächsten 3 Einheiten ein eigenes Projekt mit Docker Compose: Ziel ist, dass Sie einen selbstgewählten Dienst konfigurieren, erstellen und orchestrieren können. Eine <strong>Dokumentation</strong> dazu geben Sie ebenfalls mit ab, welche auch bewertet wird.</p>
+<h2 id="vorgaben">Vorgaben</h2>
+<ul>
+<li>Wählen Sie ein Projekt, ein Dienst Ihrer Wahl</li>
+<li>Es müssen <strong>mind. 2 Docker-Container</strong> dafür konfiguriert werden (es dürfen aber auch mehr sein).</li>
+<li>Die Dokumentation soll <strong>ebenfalls als zusätzlicher Dienst</strong> (zu den &gt;= 2 Diensten dazu) angeboten werden: Wählen Sie selber, mit welchem Tool Sie die Dokumentation umsetzen wollen! Sie haben jetzt schon einige Beispiele kennen gelernt.</li>
+<li>die Dienste müssen mit <code>docker compose</code> erstellt und orchestriert werden. Sie dürfen bestehende Images vom Dockerhub nutzen, ABER:</li>
+<li><strong>mind. 1 Container muss mittels Dockerfile erstellt/angepasst/konfiguriert werden</strong> (also nicht einfach 2 fertige Images &quot;zusammenstöpseln&quot;)</li>
+<li>Sie erstellen eine kleine Dokumentation dazu:
+<ul>
+<li><strong>Siehe unten</strong>, ausführliche Beschreibung und Bewertung der Dokumentation</li>
+</ul>
+</li>
+</ul>
+<p>Das Projekt muss so gewählt werden, dass Sie in 3 Einheiten fertig werden!</p>
+<h2 id="abgabe-präsentation">Abgabe, Präsentation</h2>
+<p><strong>Abgabe ist nach der letzen Lektion der Projektarbeit, am Abend!</strong> Ich werde am Tag darauf mit Korrigieren beginnen.</p>
+<p>Sie geben das ganze Projekt als zip-File mit allen notwendigen Dateien ab. Die Dokumentation (siehe unten, ebenfalls im zip) ist ebenfalls als Dienst Teil der Abgabe.</p>
+<p>Ich werde Ihr Projekt folgendermassen starten:</p>
+<pre><code>unzip /pfad/zu/ihrem/zip
+cd /pfad/zu/ihrem/projekd
+docker compose up
+</code></pre>
+<p>Danach müssen alle Ihre Dienste ohne weitere Konfiguration funktionieren!</p>
+<h2 id="ideen">Ideen</h2>
+<p>Hier ein paar Ideen, was Sie implementieren <em>könnten</em> (Aber Sie dürfen / sollen gerne auch eigene Ideen umsetzen):</p>
+<ul>
+<li><a href="https://de.wordpress.org/download/">Wordpress</a>-Installation mit MySQL-Datenbank</li>
+<li><a href="https://hub.docker.com/_/nextcloud/">Nextcloud</a>-Instanz</li>
+<li><a href="https://www.mediawiki.org/wiki/Manual:Installing_MediaWiki">Mediawiki</a>: Erstellen Sie Ihre eigene Wikipedia-Instanz!</li>
+<li>YOURLS URL Shortener: <a href="https://hub.docker.com/_/yourls">https://hub.docker.com/_/yourls</a></li>
+<li>Bildergalerie mit HomeGallery: <a href="https://github.com/xemle/home-gallery">https://github.com/xemle/home-gallery</a></li>
+<li>Issue-Tracking-System &quot;Redmine&quot;: <a href="https://hub.docker.com/_/redmine/">https://hub.docker.com/_/redmine/</a></li>
+<li>Minecraft-Server (Java)</li>
+</ul>
+<p>... und so weiter! Weitere Inspirationen finden Sie auch hier: <a href="https://awesome-docker-compose.com/">https://awesome-docker-compose.com/</a></p>
+<h2 id="vorgaben-und-bewertung-dokumentation">Vorgaben und Bewertung, Dokumentation</h2>
+<p>Diese Projektarbeit zählt zu <strong>50% zur Modulnote</strong>.</p>
+<h3 id="anmerkung-zum-einsatz-von-llms">Anmerkung zum Einsatz von LLMs</h3>
+<p>Sie dürfen LLM-Tools zur Hilfe beiziehen, ABER:</p>
+<ol>
+<li>Passen Sie auf, dass Sie nicht in die Lern-Falle tappen: Mit KI kann man schnell Konfigurationen generieren lassen, <strong>aber Sie lernen nichts dabei!</strong></li>
+<li>Sie <strong>müssen</strong> verstehen, was Sie machen!</li>
+<li>Ich möchte keine KI-generierten Kommentare / Dokumentationen  sehen: Schreiben Sie die Kommentare selber! Sollte ich das Gefühl haben, KI-generierte Inhalte zu lesen, werde ich Abzüge machen!</li>
+<li>Im Zweifel behalte ich mir vor, Sie mündlich punktuell zu prüfen / zu befragen! Sie müssen Auskunft geben können über die technischen Aspekte, die Sie abgegeben haben!</li>
+</ol>
+<h3 id="technische-vorgaben">technische Vorgaben</h3>
+<ul>
+<li>Alle Dienste müssen als Docker-Dienst mittels docker-compose umgesetzt werden</li>
+<li>keine zusätzliche Konfiguration notwendig: <code>docker compose up</code> muss genügen</li>
+<li>mind 1 Dienst muss mit einem eigenen Dockerfile definiert / konfiguriert werden</li>
+<li>Sie schreiben die Dokumentation im Dienst Ihrer Wahl. Bevorzugt wird ein Dienst, in dem Sie Markdown (.md) schreiben können (bsp: <code>docsify</code>). Dieser ist ebenfalls Teil der docker-compose-Konfiguration. Der Dokumentationsdienst <strong>muss auf TCP-Port 10000</strong> zur Verfügung stehen</li>
+</ul>
+<h3 id="dokumentation-inhaltliche-vorgaben">Dokumentation: Inhaltliche Vorgaben</h3>
+<ul>
+<li>kurze Beschreibung, was Ihr Dienst anbietet, was er macht</li>
+<li>How-to: Beschreibung der Kommandos zum Starten/Stoppen/Builden/Löschen des Dienstes</li>
+<li>Beschreibung der Architektur
+<ul>
+<li>Komponentendiagramm der Dienste inkl. Container, Ports, Netzwerke, Volumes, und wie diese zusammenhängen</li>
+<li>textuelle Beschreibung der einzelnen Dienste: Was machen sie, welche Rolle haben sie im Projekt?</li>
+</ul>
+</li>
+<li>Kommentieren der eigenen Dockerfiles:
+<ul>
+<li>Vorgabe ist, dass Sie einen der Dienst-Container mittels eigenem Dockerfile erstellen</li>
+<li>nennen Sie den Container, das Dockerfile dazu</li>
+<li>erklären Sie Schritt für Schritt, Zeile für Zeile, was in dem Dockerfile passiert.</li>
+</ul>
+</li>
+<li>Kommentieren des Docker-Compose-Files:
+<ul>
+<li>erklären Sie Schritt für Schritt, Zeile für Zeile, was im Compose-File definiert ist (was macht die Konfiguration, warum haben Sie diese so konfiguriert)</li>
+</ul>
+</li>
+<li><strong>Umfang</strong>: Ca. 2-3 A4-Seiten</li>
+</ul>
+<h3 id="abgabe">Abgabe</h3>
+<ul>
+<li>Projektdateien als .zip-File: Ich extrahiere das zip, und starte <code>docker compose up</code> im extrahierten Verzeichnis - dann muss alles laufen</li>
+<li>Dokumentation als Teil / als Dienst erreichbar unter TCP Port 10000</li>
+</ul>
+<h3 id="bewertung">Bewertung</h3>
+<p>Bewertet wird nach folgendem Raster:</p>
+<ul>
+<li>100% der Punkte = Perfekt gelöst, lässt keine Wünsche offen</li>
+<li>66% der Punkte = Gut gelöst, könnte aber ausführlicher / besser gemacht werden / es fehlen Kleinigkeiten</li>
+<li>33% der Punkt = Mangelhaft, nicht vollständig, nicht korrekt</li>
+<li>0 Punkte = Nicht vorhanden</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><strong>Bewertungspunkt</strong></th>
+<th><strong>max. Punkte</strong></th>
+<th><strong>erreicht</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dokumentation</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>auf Port 10000, läuft</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Projektbeschreibung vorhanden und verständlich</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>Howto vorhanden und durchführbar</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>Architekturdiagramm korrekt und Vollständig, entspricht der Abgabe</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Architekturbeschreibung vorhanden, entspricht und ergänzt das Diagramm</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>Dockerfile-Erklärung vorhanden, vollständig, korrekt</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Compose-File-Erklärung vorhanden, vollständig, korrekt</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Dienste</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Umfang erfüllt</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>ein Dienst mittels Dockerfile erstellt</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Security: Dienste exponieren nur, was notwendig ist</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>alle Konfigurationsfiles sauber und verständlich kommentiert</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>Dienste definieren alle Abhängigkeiten untereinander und Persistenzen</td>
+<td>4</td>
+<td></td>
+</tr>
+<tr>
+<td>Dienste können mittels <code>docker compose up</code> ohne Fehler gestartet werden</td>
+<td>4</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Zusätzlich</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Alles sauber abgegeben, gute Rechtschreibung, Formalitäten erfüllt</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>35</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+            
+            
+        </body>
+        </html>

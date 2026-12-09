@@ -45,10 +45,8 @@ CMD [array, mit, kommandos]
 
 ## Detailplan
 
-xx:yy Ende
-
-Lektion: xx:xx - yy:yy
-Dauer: 90min
+Lektion 8 + 9 stehen im Zeichen von Übungen zum Erstellen eigener Images mit Dockerfiles. Vor allem in Lektion 9
+sollen die Schüler selbständig Images mittels Dockerfiles konfigurieren.
 
 | Dauer             | Task                                                       | Sozform                     |
 | ----------------- | ---------------------------------------------------------- | --------------------------- |

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&Uuml;bung - Backup und Zugriff auf MySQL-Managed Volumes</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<link href="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="übung-backup-und-zugriff-auf-mysql-managed-volumes">Übung - Backup und Zugriff auf MySQL-Managed Volumes</h1>
+<h2 id="ziel-aufgabe">Ziel, Aufgabe</h2>
+<p>Sie bauen auf der Übung aus Lektion 006 auf und erweitern Ihr Wissen zum Thema Datenpersistenz:</p>
+<ul>
+<li>Sie nutzen einen <strong>Hilfscontainer</strong>, um auf die Daten eines Managed Volumes zuzugreifen</li>
+<li>Sie erstellen ein <strong>Backup</strong> der MySQL-Datenbank, die Sie in der vorherigen Lektion aufgebaut haben</li>
+<li>Sie sichern die Backup-Datei auf Ihrem lokalen Dateisystem</li>
+<li>Sie dokumentieren, warum dieser Zugriff auf Managed Volumes notwendig ist</li>
+<li>Sie testen die Wiederherstellung aus einem Backup (optional)</li>
+</ul>
+<h2 id="anforderungen">Anforderungen</h2>
+<h3 id="szenario">Szenario</h3>
+<p>Sie verfügen über den MySQL-Container und das Managed Volume aus der Lektion 006-Übung:</p>
+<ul>
+<li><strong>MySQL-Container</strong> mit Managed Volume <code>mysql_data</code> (oder ähnlich), in dem Ihre Demo-Datenbank gespeichert ist</li>
+<li>Die Datenbank enthält die Demo-Daten aus der vorherigen Übung</li>
+<li>Problem: Sie können nicht direkt die Daten dieses Volumes zugreifen, um ein Daten-Backup zu machen.</li>
+</ul>
+<h3 id="teil-1-inspektion-des-managed-volumes">Teil 1: Inspektion des Managed Volumes</h3>
+<p>Erstellen Sie einen <strong>Hilfscontainer</strong>, um die Daten im Managed Volume zu inspizieren:</p>
+<ol>
+<li>Starten Sie einen Hilfscontainer (z.B. basierend auf <code>debian</code> oder <code>busybox</code>)</li>
+<li>Binden Sie das MySQL-Managed-Volume darin ein (z.B. unter <code>/mysql-data</code>)</li>
+<li>Inspizieren Sie die Daten im Volume:
+<ul>
+<li>Führen Sie <code>ls -la /mysql-data</code> aus, um die Verzeichnisstruktur anzusehen</li>
+</ul>
+</li>
+<li>Können Sie die Daten des Volumes (die MySQL-Daten-Dateien) sehen? Wenn ja, dann hat Ihr Hilfscontainer Zugriff auf dasselbe Volume wie Ihr Datenbank-Container.</li>
+</ol>
+<h3 id="teil-2-backup-mit-hilfscontainer">Teil 2: Backup mit Hilfscontainer</h3>
+<p>Erstellen Sie ein Backup der MySQL-Datenbank mit einem Hilfscontainer:</p>
+<p><strong>Option A: Dump mit mysqldump (empfohlen)</strong></p>
+<p>Nutzen Sie den MySQL-Container selbst als Hilfscontainer, um ein SQL-Dump zu erstellen:</p>
+<pre><code class="language-bash">docker <span class="hljs-built_in">exec</span> [mysql-container-name] mysqldump -u root -p[ROOT_PASSWORT] [DATENBANK_NAME] &gt; backup.sql
+</code></pre>
+<ul>
+<li><code>[mysql-container-name]</code>: Name des MySQL-Containers aus Lektion 006</li>
+<li><code>[ROOT_PASSWORT]</code>: Das Root-Passwort, das Sie in Lektion 006 konfiguriert haben</li>
+<li><code>[DATENBANK_NAME]</code>: Name der Datenbank (z.B. <code>sakila</code> oder <code>world</code>)</li>
+<li><code>backup.sql</code>: Die lokal gespeicherte Backup-Datei</li>
+</ul>
+<p><strong>Option B: Backup auf Basis von Dateien kopieren</strong></p>
+<p>Alternativ können Sie die Datei-Struktur des Volumes sichern:</p>
+<pre><code class="language-bash"><span class="hljs-built_in">mkdir</span> -p mysql-backup
+docker run --<span class="hljs-built_in">rm</span> -it -v [volume-name]:/mysql-data -v <span class="hljs-string">&quot;<span class="hljs-variable">${PWD}</span>/mysql-backup:/backup&quot;</span> debian bash
+
+<span class="hljs-comment"># Innerhalb des Containers:</span>
+tar -czf /backup/mysql-backup.tar.gz /mysql-data/
+<span class="hljs-built_in">exit</span>
+</code></pre>
+<ul>
+<li>Alle Daten des Volumes werden in einer komprimierten TAR-Datei gespeichert</li>
+<li>Die TAR-Datei befindet sich im lokalen Verzeichnis <code>mysql-backup/</code></li>
+</ul>
+<p><strong>Achtung:</strong> Sie dürfen kein Datei-Backup eines laufenden Datenbank-Servers machen! Warum nicht? Können Sie sich vorstellen, was das Problem dabei sein könnte?</p>
+<h3 id="teil-3-verifizierung-des-backups">Teil 3: Verifizierung des Backups</h3>
+<p>Überprüfen Sie, ob das Backup erfolgreich erstellt wurde:</p>
+<ol>
+<li><strong>Backup-Grösse</strong>: Überprüfen Sie mit <code>ls -lh backup.sql</code> oder <code>ls -lh mysql-backup/</code>, wie gross das Backup ist</li>
+<li><strong>Backup-Inhalt</strong> (nur bei Option A):
+<ul>
+<li>Öffnen Sie die <code>backup.sql</code> mit einem Texteditor und überprüfen Sie:
+<ul>
+<li>Enthält die Datei SQL-Befehle (CREATE TABLE, INSERT, etc.)?</li>
+<li>Sind die Datenbanken korrekt exportiert?</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Backup-Gültigkeit</strong>: Testen Sie, ob Sie aus dem Backup eine neue Datenbank erstellen können (siehe Teil 4)</li>
+</ol>
+<h3 id="teil-4-wiederherstellung-aus-backup-optional-aber-empfohlen">Teil 4: Wiederherstellung aus Backup (optional, aber empfohlen)</h3>
+<p>Testen Sie, ob das Backup funktioniert:</p>
+<ol>
+<li>
+<p><strong>Neue Test-Datenbank erstellen</strong>:</p>
+<pre><code class="language-bash">docker <span class="hljs-built_in">exec</span> -i [mysql-container-name] mysql -u root -p[ROOT_PASSWORT] &lt; backup.sql
+</code></pre>
+</li>
+<li>
+<p><strong>Überprüfung in phpMyAdmin</strong>:</p>
+<ul>
+<li>Öffnen Sie phpMyAdmin: <a href="http://localhost:8080">http://localhost:8080</a></li>
+<li>Überprüfen Sie, ob eine neue Datenbank wiederhergestellt wurde (oder die bereits existierende aktualisiert wurde)</li>
+<li>Schauen Sie sich die Tabellen und Daten an, um sicherzustellen, dass alles korrekt wiederhergestellt wurde</li>
+</ul>
+</li>
+</ol>
+<p><strong>Hinweis</strong>: Sie müssen für diesen Test ggf. einen temporären MySQL-Container mit einem separaten Managed Volume starten.</p>
+<h2 id="dokumentation-und-diagramm">Dokumentation und Diagramm</h2>
+<p><strong>Dokumentieren Sie</strong> folgendes als Teil der Abgabe:</p>
+<ol>
+<li>
+<p><strong>Warum ist ein Hilfscontainer notwendig?</strong></p>
+<ul>
+<li>Was ist der Unterschied zwischen Managed Volumes und Bind Mounts in diesem Kontext?</li>
+<li>Warum können wir nicht einfach direkt auf das Managed Volume zugreifen?</li>
+</ul>
+</li>
+<li>
+<p><strong>Backup-Strategien</strong>:</p>
+<ul>
+<li>Vergleichen Sie die zwei Optionen (mysqldump vs. Dateien-Backup)</li>
+<li>Welche Vor- und Nachteile haben die beiden Ansätze?</li>
+<li>In welchen Szenarien würden Sie welche Methode wählen?</li>
+</ul>
+</li>
+<li>
+<p><strong>Architektur-Diagramm</strong>:
+Ergänzen Sie das in Lektion 6 erstellte <strong>PlantUML-Diagramm</strong>, welches Ihre Datenbank-Architektur aufzeigt, um die neuen Komponenten:</p>
+<ul>
+<li>Den Hilfscontainer (für Backup/Inspektion)</li>
+<li>Das lokale Dateisystem mit der Backup-Datei</li>
+<li>Den Datenfluss: Managed Volume → Hilfscontainer → Lokales Dateisystem</li>
+</ul>
+</li>
+</ol>
+<h2 id="test">Test</h2>
+<p>Prüfen Sie, ob alles funktioniert:</p>
+<ol>
+<li><strong>Hilfscontainer läuft</strong>: Der Hilfscontainer kann erfolgreich gestartet werden</li>
+<li><strong>Volume ist erreichbar</strong>: Die Daten des Managed Volumes sind im Hilfscontainer sichtbar</li>
+<li><strong>Backup ist erstellt</strong>: Die <code>backup.sql</code> oder <code>mysql-backup.tar.gz</code> Datei existiert auf Ihrem lokalen System</li>
+<li><strong>Backup ist valide</strong>: Die Datei enthält sinnvolle Daten (SQL-Befehle oder komprimierte Dateien)</li>
+<li><strong>Wiederherstellung funktioniert</strong> (optional): Sie können aus dem Backup eine neue Datenbank erstellen</li>
+</ol>
+<h2 id="abgabe">Abgabe</h2>
+<p>Laden Sie folgende Dateien in die Moodle-Aufgabe hoch:</p>
+<ul>
+<li><strong>Docker-Befehle</strong>: Alle notwendigen Kommandos (Hilfscontainer starten, Backup erstellen, Wiederherstellung) als Text-Datei</li>
+<li><strong>Dokumentation</strong>: Beantwortung der Fragen zur Notwendigkeit von Hilfscontainern und zum Vergleich der Backup-Strategien im Abgabetext</li>
+<li><strong>PlantUML-Diagramm</strong>: Das Architektur-Diagramm als <strong>Bild</strong> (PNG oder SVG), nicht als Quelltext</li>
+</ul>
+<h2 id="tipps">Tipps</h2>
+<ul>
+<li><strong>Hilfscontainer</strong>: Sie können jeden beliebigen Container als Hilfscontainer verwenden (debian, ubuntu, busybox, etc.). Der Hilfscontainer muss nicht lange laufen - Sie können ihn nach der Inspektion wieder löschen.</li>
+<li><strong>Volume-Name</strong>: Nutzen Sie <code>docker volume ls</code> um den Namen Ihres Managed Volumes aus Lektion 006 zu überprüfen</li>
+<li><strong>Passwort in Kommandos</strong>: Das Root-Passwort wird direkt im Kommando mitgesendet (z.B. <code>-pMeinPasswort</code>). Achten Sie darauf, dass niemand über Ihre Schulter schaut oder die Kommandos in den Terminal-Logs sichtbar sind!</li>
+<li><strong>Automatisches Löschen</strong>: Mit <code>docker run --rm ...</code> wird der Hilfscontainer automatisch gelöscht, wenn er beendet wird (saubere Umgebung)</li>
+<li><strong>Backup-Pfade</strong>: Nutzen Sie <code>${PWD}</code> oder absolute Pfade bei <code>-v</code>, um sicherzustellen, dass die lokalen Pfade korrekt gemappt werden</li>
+<li><strong>Dateigrössen</strong>: Managed Volumes können gross werden. Ein SQL-Dump ist meist kleiner als eine Datei-basierte Sicherung</li>
+<li><strong>Wiederholung</strong>: Führen Sie die Schritte mehrmals durch, bis Sie das Vorgehen sicher beherrschen</li>
+</ul>
+
+            <script async src="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.js"></script>
+            
+        </body>
+        </html>

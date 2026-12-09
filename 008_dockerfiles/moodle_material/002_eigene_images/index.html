@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Eigene Images bauen</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="eigene-images-bauen">Eigene Images bauen</h1>
+<h2 id="ziel">Ziel</h2>
+<p>Sie sollen in den nächsten 2 Lektionen kleine Applikationen als Docker-Images mit Dockerfiles umsetzen. Sie finden hier ein paar Projekte, zu denen es das Programm / Installationsanleitungen gibt. Sie sollen daraus eine &quot;dockerisierte&quot; Applikation bauen.</p>
+<p><strong>Suchen Sie sich ein Projekt aus, das Sie interessiert!</strong> Oder finden Sie sogar ein eigenes Projekt! Ziel ist,
+dass Sie eine bestehende Software in ein Docker-Image &quot;verpacken&quot; können - NICHT ein bestehendes Image anwenden!</p>
+<h2 id="generelle-vorgabe">Generelle Vorgabe</h2>
+<ul>
+<li>Nutzen Sie KEINE bestehende, fertigen Images der jeweiligen Applikation (das wäre witzlos), sondern bauen Sie jeweils eigene Dockerfiles.</li>
+<li>Optimalerweise laden Sie benötigte Pakete (zip-Files, Installationsfiles etc.) gleich als Teil des Build-Vorgangs vom Netz - Stichwort <code>RUN curl</code>...</li>
+</ul>
+<h2 id="mögliche-projekte-einfach">Mögliche Projekte: Einfach</h2>
+<p>Folgende Projekte bestehen jeweils nur aus einem Container, und sind relativ einfach zum Umsetzen.</p>
+<h3 id="statische-webseite-aus-m293">statische Webseite aus M293</h3>
+<p>Im M293 (Web-Modul) bauen Sie eine Webseite mit 11ty. Bauen Sie daraus einen fix-fertigen Container:</p>
+<ol>
+<li>das Image soll einen einfachen Webserver starten (z.B. mit Apache HTTP, nginx)</li>
+<li>Ihr Image soll die fertig gebaute Webseite aus M293 (gebuildet mit 11ty) beinhalten (statische HTML-files)</li>
+<li>Das Image soll OHNE Volume-Mount auskommen</li>
+<li>Die Webseite soll zum Zeitpunkt des Image-Bauens aus Ihren 11ty-Quellen gebaut werden</li>
+<li><strong>Verbesserung:</strong> Das Image &quot;baut&quot; auch gleich die Webseite mit 11ty - d.h. Sie müssen nicht mal mehr die fertigen Webseiten liefern.</li>
+</ol>
+<p>Das finale Image soll somit ohne Volume-Abhängigkeiten einen Webserver anbieten, der Ihre fertige Seite ausliefert.</p>
+<h3 id="docsify">Docsify</h3>
+<p>Das Projekt <a href="https://docsify.js.org/">docsify</a> ist eine kleine Dokumentations-Applikation, mit der Sie ganz einfach mit Markdown-Files eine Dokumentations-Webseite anbieten können.</p>
+<ol>
+<li>Bauen Sie ein Dockerfile, welches Docsify als Webdienst anbietet</li>
+<li>Die Dateien / Dokumentationen werden als volume bind eingebunden</li>
+<li>Das Image können Sie nutzen, um Ihre Markdown-Notizen anzuzeigen. Sie können damit sogar &quot;inline&quot; PlantUML-Diagramme rendern: <a href="https://github.com/imyelo/docsify-plantuml">https://github.com/imyelo/docsify-plantuml</a></li>
+<li>Erstellen Sie einen ersten Beispiel-Artikel, der das Dockerfile und das Setup des Images erklärt.</li>
+</ol>
+<h3 id="dokuwiki">Dokuwiki</h3>
+<p><a href="https://www.dokuwiki.org/">Dokuwiki</a> ist eine einfache
+Wiki-Plattform, welche ohne Datenbank auskommt.</p>
+<ol>
+<li>Bauen Sie ein Dockerfile, welches Docsify als Webdienst anbietet</li>
+<li>Die Dateien / Dokumentationen werden als volume bind eingebunden</li>
+<li>Erstellen Sie einen ersten Beispiel-Artikel, der das Dockerfile und das Setup des Images erklärt.</li>
+</ol>
+<h3 id="etherpad">Etherpad</h3>
+<p><a href="https://github.com/ether/etherpad-lite">Etherpad</a> ist ein kollaborativer Echtzeit-Editor, in dem mehrere User gleichzeitig Dokumente erstellen können.</p>
+<p>Dazu gibt es, wie von vielen Tools, bereits fertige Docker-Images. Sie sollen sich aber an die manuelle Installation halten und ein eigenes Dockerfile / Image bauen:</p>
+<p><a href="https://github.com/ether/etherpad-lite?tab=readme-ov-file#windows-macos-linux">https://github.com/ether/etherpad-lite?tab=readme-ov-file#windows-macos-linux</a></p>
+<ol>
+<li>Konfigurieren Sie ein eigenes Dockerfile, welches ein Image für Etherpad konfiguriert</li>
+<li>Bringen Sie Etherpad zum Laufen, so dass die Daten persistiert werden ( volumes ?)</li>
+</ol>
+<h3 id="jellyfin">Jellyfin</h3>
+<p><a href="https://jellyfin.org/">Jellyfin</a> ist eine Mediencenter-Software, welches Ihnen eine ausgefeilte Web-Oberfläche anbietet.</p>
+<p>Von Jellyfin gibt es bereits fertige Docker-Images. Als Übung können Sie Jellyfin jedoch auch selber in einem Docker-Image installieren:</p>
+<p><a href="https://jellyfin.org/docs/general/installation/advanced/manual#portable-linux-install">https://jellyfin.org/docs/general/installation/advanced/manual#portable-linux-install</a></p>
+<h2 id="mögliche-projekte-komplexer-mehrere-dienste">Mögliche Projekte: komplexer, mehrere Dienste</h2>
+<p>Die unten vorgestellten Tools sind <em>etwas</em> komplexer, was die Umsetzung als Docker-Image angeht. Wenn Sie Dockerfiles schon kennen, dann empfehle ich Ihnen, eines dieser Projekte umzusetzen.</p>
+<p>Es gilt bei allen:</p>
+<ul>
+<li>erstellen Sie das oder die Dockerfiles, um das Applikations-Image zu bauen</li>
+<li>Bringen Sie Ihr eigenes Image zum Laufen, so dass die darin erstellten Daten persistiert werden</li>
+<li>Dokumentieren Sie kurz das Erstellen des Images (how-to) sowie das Erzeugen / Konfigurieren eines Containers damit</li>
+</ul>
+<ul>
+<li><strong>Piwigo</strong>: Bildergalerie mit Mysql-DB: <a href="https://de.piwigo.org/">https://de.piwigo.org/</a></li>
+<li><strong>Lychee</strong>: moderne Bildergalerie mit DB: <a href="https://github.com/electerious/Lychee">https://github.com/electerious/Lychee</a></li>
+<li><strong>URL Shortener</strong>: <a href="https://yourls.org/">https://yourls.org/</a></li>
+<li><strong>Eigene Idee?</strong>: Gerne dürfen Sie auch einen selbstgewählten Dienst als Dockerfile / Image umsetzen!</li>
+</ul>
+<h2 id="abgabe">Abgabe</h2>
+<p>Gilt für alle Projekte:</p>
+<ol>
+<li>Sie geben das / die Dockerfiles sowie allenfalls notwendige Zusatzdateien alles zusammen <strong>als .zip</strong> in der Übung ab</li>
+<li>Sie dokumentieren im Textfeld jeweils:
+<ol>
+<li>wie das Image zu erstellen ist</li>
+<li>wie daraus ein Container erstellt und konfiguriert wird</li>
+<li>allfällige Zusatzinformationen</li>
+</ol>
+</li>
+</ol>
+
+            
+            
+        </body>
+        </html>

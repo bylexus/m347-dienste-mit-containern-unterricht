@@ -12,7 +12,7 @@ Folgende Arbeiten sind für ein neues Semester jeweils zu erledigen:
   + PDF dazu für Marco (rest ist direkt html online)
 - Foliensatz aktualisieren:
   - Wochen durchsehen
-- + Bis Woche 5 erledigt
+  + Bis Woche 5 erledigt
   - Links etc. aktualisieren
 - Moodle-Daten aktualisieren
   - neuen Foliensatz hochladen
@@ -35,6 +35,16 @@ Problematik:
 * die aktuellen Themen passen nicht alle zu den Kompetenzvorgaben (siehe https://www.modulbaukasten.ch/module/347/1/de-DE?title=Dienst-mit-Container-anwenden)
 
 Neu- resp. Umgestaltung des Moduls vorsehen? Ideen?
+
+**NEU, 21.01.2026**:
+
+Da Prüfungen mit LLM ziemlich witzlos sind, werde ich das Modul etwas anders gestalten:
+
+anstatt wie vorgesehen 2 LBs + 1 Mini-Projekt:
+
+- 1 LB schriftlich AUF PAPIER!
+- danach 1 (etwas längere, ca. 3-4 Lektionen?) Projektarbeit
+- ohne 20% Zusatz-Bewertung
 
 Was fehlt:
 
@@ -64,7 +74,7 @@ Ablauf Semester:
       Beispiele: Wordpress, Nextcloud, Mediawiki, yourls (url shortener, https://hub.docker.com/_/yourls), moodle
       Image gallery: https://github.com/xemle/home-gallery
       [4.3]
-   4. eigene Dienste mit Docker bauen (Dockerfiles, images)
+   5. eigene Dienste mit Docker bauen (Dockerfiles, images)
       z.B. Entwicklungsumgebung node / PHP mit db-Anbindung, lokaler Mount
       docsify etc...
       [4.3]
@@ -145,9 +155,12 @@ ca. 18 Lektionen (ev. nur 17?)
       - docsify mit lokalen Files
       - Docker für Entwicklung Webseite M293
       - jellyfin
-10: LB 1
+10: LB 1 - schriftlich, auf Papier
 Aufbau einfacher dienst, z.B. 
-https://novagallery.org/ --> eigene Bildergallerie, code in image, gallerie mit bind mount
+- https://novagallery.org/ --> eigene Bildergallerie, code in image, gallerie mit bind mount
+- image generator (bylexus/imagen)
+- Übernahme von letztjähriger LB?
+
 
 011: Einführung Docker Compose
     - was ist es, wann wird es benutzt
@@ -177,21 +190,50 @@ Es wird eine Dokumentation erwartet und BEWERTET (20%-Anteil an Modul)
           (z.B. Formodoro: <https://github.com/Trel725/formodoro>)
 017: Bonusthemen, siehe letztes Jahr
 018: Bonusthemen, siehe letztes Jahr
+--> weitere Ideen Bonusthemen:
+  - private / eigene Image-Registry
+  - Einblick in Kubernetes?
+
+**Bonusthema  Vorschlag A**: Container Security (017)
+Thema: Sicherheit von Container-Umgebungen
+
+Dies ist ein hochrelevantes, praxisnahes Thema, das im Grundkurs oft zu kurz kommt - und in der Berufsrealität wichtig ist.
+
+Inhalte:
+
+Warum Container-Security anders ist als VM-Security
+Images absichern: non-root User, minimale Base-Images (distroless, Alpine)
+Secrets management: keine Secrets in Images oder Umgebungsvariablen hartkodieren
+Docker Bench for Security: automatisiertes Audit-Tool
+Praktische Übung: bestehende Dockerfile nach Security-Kriterien überarbeiten
+Warum gut: Direkt anknüpfbar an die Dockerfile- und Compose-Kenntnisse der SuS. Kein neues Tool-Ökosystem nötig.
+
+**Bonusthema Vorschlag B**: Container Orchestrierung mit Kubernetes (Intro) (018)
+Thema: "Was kommt nach Docker Compose?" - Einblick in Kubernetes
+
+Inhalte:
+
+Warum reicht Docker Compose nicht für Produktion?
+Kubernetes-Konzepte: Cluster, Node, Pod, Deployment, Service
+Vergleich: docker-compose.yml vs. Kubernetes-Manifest
+Demo: einfaches Deployment mit minikube oder k3s (lokal)
+Diskussion: Wann Compose, wann Kubernetes?
+Warum gut: Schüler bekommen einen realistischen Blick auf den Berufseinstieg. Kubernetes ist Industrie-Standard. Reines Zuschauen/Mitmachen, keine tiefe Übung nötig.
 
 
 TODO:
 
 + Jahresplan fertigstellen
 - alle Themen erarbeiten
-- Lektion 006: Moodle-Übung zum Thema MySQL + PHPMyAdmin erstellen
-- Lektion 007: Moodle-Übung zum Thema Mysql-Backup via Hilfscontainer erstellen
-- Lektion 008, 009: Moodle-Übungen entwerfen (siehe letzte Folie Lektion 008)
++ Lektion 006: Moodle-Übung zum Thema MySQL + PHPMyAdmin erstellen
++ Lektion 007: Moodle-Übung zum Thema Mysql-Backup via Hilfscontainer erstellen
++ Lektion 008, 009: Moodle-Übungen entwerfen (siehe letzte Folie Lektion 008)
 - LB 1 erstellen
-- LB 2 erstellen
+
 + Mini-Projekt (Moodle-Aufgabe 002_mini_compose_projekt): ausführliche Beschreibung und Bewertungsraster für die
   Dokumentation
 
-Stand Unterlagen: Lektion 14 mit Übungen vorbereitet
+Stand Unterlagen: Lektion 15 mit Übungen vorbereitet (AChtung: ab Lektion 10 nochmals Umbau! )
 
 
 

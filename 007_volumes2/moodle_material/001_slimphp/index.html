@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>SlimPHP Dev-Container - Schritt f&uuml;r Schritt</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<link href="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="slimphp-dev-container-schritt-für-schritt">SlimPHP Dev-Container - Schritt für Schritt</h1>
+<p>In dieser Anleitung erstellen Sie einen PHP-Entwicklungscontainer mit Bind Mounts. Dies ermöglicht es Ihnen, lokal im Code-Editor zu programmieren und den Code im Container zu testen.</p>
+<h2 id="schritt-1-verzeichnis-für-das-projekt-erstellen">Schritt 1: Verzeichnis für das Projekt erstellen</h2>
+<p>Erstellen Sie auf Ihrem lokalen Rechner ein neues Verzeichnis für das PHP-Projekt:</p>
+<pre><code class="language-bash"><span class="hljs-built_in">mkdir</span> phpprojekt
+<span class="hljs-built_in">cd</span> phpprojekt
+</code></pre>
+<h2 id="schritt-2-docker-container-starten">Schritt 2: Docker-Container starten</h2>
+<p>Starten Sie einen neuen Container vom Image <code>php:8.4-apache</code> mit einem Bind Mount:</p>
+<pre><code class="language-bash">docker run -d --name slimtest -ti -p 8888:80 -v <span class="hljs-string">&quot;<span class="hljs-variable">${pwd}</span>/phpprojekt:/var/www/html&quot;</span> php:8.4-apache
+</code></pre>
+<p><strong>Erklärung der Parameter:</strong></p>
+<ul>
+<li><code>-d</code>: Container läuft im Hintergrund</li>
+<li><code>--name slimtest</code>: Name des Containers</li>
+<li><code>-ti</code>: Interaktiver Modus (für späteren Zugriff)</li>
+<li><code>-p 8888:80</code>: Port-Mapping (localhost:8888 → Container:80)</li>
+<li><code>-v &quot;${pwd}/phpprojekt:/var/www/html&quot;</code>: Bind Mount (lokales Verzeichnis → Container-Webroot)</li>
+<li><code>php:8.4-apache</code>: Das verwendete Docker-Image</li>
+</ul>
+<h2 id="schritt-3-test-verbindung-prüfen">Schritt 3: Test - Verbindung prüfen</h2>
+<p>Erstellen Sie im lokalen Verzeichnis <code>phpprojekt</code> eine Test-Datei:</p>
+<p><strong>Datei: <code>phpprojekt/test.php</code></strong></p>
+<pre><code class="language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// Datei: phpprojekt/test.php</span>
+<span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;&lt;h1&gt;Hello World!&lt;/h1&gt;&quot;</span>;
+</code></pre>
+<p>Öffnen Sie nun im Browser: <code>http://localhost:8888/test.php</code></p>
+<p>Sie sollten die Meldung &quot;Hello World!&quot; sehen. Das Bind Mount funktioniert!</p>
+<h2 id="schritt-4-in-den-container-gehen-und-dependencies-installieren">Schritt 4: In den Container gehen und Dependencies installieren</h2>
+<p>Öffnen Sie eine interaktive Shell im Container:</p>
+<pre><code class="language-bash">docker <span class="hljs-built_in">exec</span> -it slimtest bash
+</code></pre>
+<p>Sie sind jetzt innerhalb des Containers. Führen Sie die folgenden Befehle aus:</p>
+<h3 id="4a-notwendige-tools-installieren">4a: Notwendige Tools installieren</h3>
+<pre><code class="language-bash">apt update
+apt install git unzip
+</code></pre>
+<h3 id="4b-apache-rewrite-modul-aktivieren">4b: Apache rewrite-Modul aktivieren</h3>
+<pre><code class="language-bash">a2enmod rewrite
+service apache2 reload
+</code></pre>
+<p>Dies ermöglicht &quot;sprechende URLs&quot; in SlimPHP (z.B. <code>/api/users</code> statt <code>/index.php?route=api/users</code>).</p>
+<h3 id="4c-php-composer-installieren">4c: PHP Composer installieren</h3>
+<p>Composer ist der Paketmanager für PHP. Installieren Sie ihn:</p>
+<pre><code class="language-bash">php -r <span class="hljs-string">&quot;copy(&#x27;https://getcomposer.org/installer&#x27;, &#x27;composer-setup.php&#x27;);&quot;</span>
+php composer-setup.php
+php -r <span class="hljs-string">&quot;unlink(&#x27;composer-setup.php&#x27;);&quot;</span>
+<span class="hljs-built_in">mv</span> composer.phar /usr/local/bin/composer
+</code></pre>
+<h3 id="4d-slimphp-installieren">4d: SlimPHP installieren</h3>
+<p>Installieren Sie das Slim-Framework und die benötigten Abhängigkeiten:</p>
+<pre><code class="language-bash">composer require slim/slim:<span class="hljs-string">&quot;4.*&quot;</span>
+composer require guzzlehttp/psr7 <span class="hljs-string">&quot;^2&quot;</span>
+</code></pre>
+<p>Danach können Sie die Shell mit <code>exit</code> verlassen:</p>
+<pre><code class="language-bash"><span class="hljs-built_in">exit</span>
+</code></pre>
+<h2 id="schritt-5-slimphp-anwendung-erstellen">Schritt 5: SlimPHP-Anwendung erstellen</h2>
+<p>Erstellen Sie im lokalen Verzeichnis <code>phpprojekt</code> folgende zwei Dateien:</p>
+<h3 id="5a-htaccess-achtung-der-punkt-am-anfang-ist-wichtig">5a: <code>.htaccess</code> (Achtung: Der Punkt am Anfang ist wichtig!)</h3>
+<p><strong>Datei: <code>phpprojekt/.htaccess</code></strong></p>
+<pre><code>RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+</code></pre>
+<p>Diese Datei leitet alle Anfragen, die keine existierenden Dateien oder Verzeichnisse sind, an <code>index.php</code> weiter.</p>
+<h3 id="5b-indexphp-mit-slimphp-app">5b: <code>index.php</code> mit SlimPHP-App</h3>
+<p><strong>Datei: <code>phpprojekt/index.php</code></strong></p>
+<pre><code class="language-php"><span class="hljs-meta">&lt;?php</span>
+
+<span class="hljs-keyword">use</span> <span class="hljs-title">Psr</span>\<span class="hljs-title">Http</span>\<span class="hljs-title">Message</span>\<span class="hljs-title">ResponseInterface</span> <span class="hljs-keyword">as</span> <span class="hljs-title">Response</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Psr</span>\<span class="hljs-title">Http</span>\<span class="hljs-title">Message</span>\<span class="hljs-title">ServerRequestInterface</span> <span class="hljs-keyword">as</span> <span class="hljs-title">Request</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Slim</span>\<span class="hljs-title">Factory</span>\<span class="hljs-title">AppFactory</span>;
+
+<span class="hljs-keyword">require</span> <span class="hljs-keyword">__DIR__</span> . <span class="hljs-string">&#x27;/vendor/autoload.php&#x27;</span>;
+
+<span class="hljs-variable">$app</span> = <span class="hljs-title class_">AppFactory</span>::<span class="hljs-title function_ invoke__">create</span>();
+
+<span class="hljs-variable">$app</span>-&gt;<span class="hljs-title function_ invoke__">get</span>(<span class="hljs-string">&#x27;/&#x27;</span>, function (Request <span class="hljs-variable">$request</span>, Response <span class="hljs-variable">$response</span>, <span class="hljs-variable">$args</span>) {
+	<span class="hljs-variable">$response</span>-&gt;<span class="hljs-title function_ invoke__">getBody</span>()-&gt;<span class="hljs-title function_ invoke__">write</span>(<span class="hljs-string">&quot;&lt;h1&gt;Hello world!&lt;/h1&gt;&quot;</span>);
+	<span class="hljs-keyword">return</span> <span class="hljs-variable">$response</span>;
+});
+
+<span class="hljs-variable">$app</span>-&gt;<span class="hljs-title function_ invoke__">run</span>();
+</code></pre>
+<h2 id="schritt-6-anwendung-testen">Schritt 6: Anwendung testen</h2>
+<p>Öffnen Sie im Browser: <code>http://localhost:8888/</code></p>
+<p>Sie sollten die Meldung &quot;Hello world!&quot; sehen. Ihre erste SlimPHP-Applikation ist am Laufen!</p>
+<h2 id="schritt-7-entwicklung-lokale-änderungen">Schritt 7: Entwicklung - lokale Änderungen</h2>
+<p>Sie können nun lokal im Verzeichnis <code>phpprojekt</code> Änderungen vornehmen. Der Container wird die Dateien sofort ausliefern:</p>
+<ol>
+<li>Öffnen Sie <code>index.php</code> im lokalen Code-Editor (VS Code, PhpStorm, etc.)</li>
+<li>Ändern Sie den Text von &quot;Hello world!&quot; zu etwas anderem</li>
+<li>Speichern Sie die Datei</li>
+<li>Laden Sie <code>http://localhost:8888/</code> im Browser neu</li>
+<li>Ihre Änderung wird sofort sichtbar sein!</li>
+</ol>
+<h2 id="zusammenfassung">Zusammenfassung</h2>
+<p>Sie haben sich einen Entwicklungs-Container mit PHP und Apache aufgebaut und können nun:</p>
+<p>✓ Lokal im Code-Editor programmieren<br>
+✓ Code im Container testen<br>
+✓ Schnelle Feedback-Schleifen haben<br>
+✓ Eine standardisierte Entwicklungsumgebung nutzen</p>
+<p>Dies erspart Ihnen Installationen und Konfigurationen einer lokalen Entwicklungsumgebung mit PHP auf dem lokalen Rechner und ermöglicht einfaches Sharing von Entwicklungsumgebungen mit anderen Entwicklern.</p>
+<h2 id="hilfreiche-befehle">Hilfreiche Befehle</h2>
+<pre><code class="language-bash"><span class="hljs-comment"># Container stoppen</span>
+docker stop slimtest
+
+<span class="hljs-comment"># Container wieder starten</span>
+docker start slimtest
+
+<span class="hljs-comment"># Container löschen</span>
+docker <span class="hljs-built_in">rm</span> slimtest
+
+<span class="hljs-comment"># Container-Logs ansehen</span>
+docker logs slimtest
+
+<span class="hljs-comment"># In den Container gehen</span>
+docker <span class="hljs-built_in">exec</span> -it slimtest bash
+</code></pre>
+<h2 id="nächste-schritte">Nächste Schritte</h2>
+<p>In der nächsten Lektion werden wir diesen Prozess mit einem <strong>Dockerfile automatisieren</strong>, damit Sie nicht jedesmal diese Befehle manuell eingeben müssen.</p>
+
+            <script async src="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.js"></script>
+            
+        </body>
+        </html>

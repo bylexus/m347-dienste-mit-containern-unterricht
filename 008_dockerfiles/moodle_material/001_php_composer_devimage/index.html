@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Eigenes Image bauen - PHP Webserver mit composer</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<link href="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="eigenes-image-bauen-php-webserver-mit-composer">Eigenes Image bauen - PHP Webserver mit composer</h1>
+<p>Diese Übung fasst die Unterrichts-Folien nochmals zusammen, sodass Sie dies nachvollziehen können.</p>
+<h2 id="ziel">Ziel</h2>
+<p>Sie haben in eine der letzten Lektionen einen PHP-Web-Container mit Composer manuell konfiguriert.
+Damit Sie oder andere Entwickler dies künftig nicht mehr &quot;von Hand&quot; machen müssen, bauen Sie Ihr eigenes Image, welches die notwendigen Tools bereits installiert und konfiguriert haben.</p>
+<p>Sie haben am Schluss ein Docker-Image, von dem Sie eigene Container starten können. Das Image stellt bereit:</p>
+<ul>
+<li>einen Apache-Webserver mit PHP-Modul</li>
+<li>den Paketmanager <code>composer</code> vorinstalliert und ausführbar</li>
+</ul>
+<h2 id="1-das-dockerfile">1. Das Dockerfile</h2>
+<p>Erstellen Sie einen neuen Ordner, und erstellen Sie dort das File <code>Dockerfile</code> (ohne Endung, grosses D):</p>
+<pre><code class="language-Dockerfile"><span class="hljs-comment"># </span>
+<span class="hljs-comment"># Das Basis-Image: Wir starten mit dem bestehenden PHP-Image mit Apache Webserver:</span>
+<span class="hljs-keyword">FROM</span> php:<span class="hljs-number">8.4</span>-apache
+
+<span class="hljs-comment"># Installieren der notwendigen Pakete:</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> apt update</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> apt install -y git unzip</span>
+
+<span class="hljs-comment"># Aktivieren des Apache-Moduls &quot;rewrite&quot; (für &quot;sprechende&quot; URLs)</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> a2enmod rewrite</span>
+
+<span class="hljs-comment"># Installieren von php composer, dem Paketmanager für PHP:</span>
+<span class="hljs-comment"># Ich habe das Paket vorgängig von Hand heruntergeladen:</span>
+<span class="hljs-comment"># (siehe https://getcomposer.org/download/)</span>
+<span class="hljs-comment"># Wir kopieren das lokale File in das Image:</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> composer.phar /usr/local/bin/composer</span>
+<span class="hljs-comment"># ... und fügen &quot;Executable&quot;-Rechte hinzu, damit man composer einfach starten kann:</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">chmod</span> +x /usr/local/bin/composer</span>
+
+<span class="hljs-comment">######################################################</span>
+<span class="hljs-comment">##### Ooooder Sie führen die Anweisungen unter https://getcomposer.org/download/ direkt als</span>
+<span class="hljs-comment">##### RUN-Kommandos aus! Dann müsssen Sie das File nicht manuell herunterladen!</span>
+<span class="hljs-comment">######################################################</span>
+
+<span class="hljs-comment"># Warum können wir die slimphp-Library nicht gleich hier</span>
+<span class="hljs-comment"># installieren?</span>
+<span class="hljs-comment"># RUN composer require  slim/slim:&quot;4.*&quot;</span>
+<span class="hljs-comment"># RUN composer require guzzlehttp/psr7 &quot;^2&quot;</span>
+
+<span class="hljs-comment"># Wir brauchen auch keine CMD-Anweisung: Dies übernimmt das Basis-Image</span>
+<span class="hljs-comment"># (Starten des Webservers) schon für uns.</span>
+</code></pre>
+<p>Wir machen hier (fast) dasselbe, wie wir letztes Mal schon manuell via Kommandozeile gemacht haben.<br>
+Sie sehen, dass wir hier <code>composer.phar</code> vom lokalen Folder kopieren - Laden Sie also das notwendige File dazu hier herunter:<br>
+<a href="https://getcomposer.org/download/">https://getcomposer.org/download/</a></p>
+<p><strong>Alternativ / Besser:</strong></p>
+<p>Führen Sie die in der composer-Anleitung beschriebenen Befehle <strong>DIREKT ALS RUN-Kommandos</strong> im Dockerfile aus: So müssen Sie nicht mal mehr das <code>composer.phar</code> herunterladen!</p>
+<h2 id="2-bau-des-images">2. Bau des Images</h2>
+<p>Im Folder mit dem Dockerfile führen Sie folgendes aus:</p>
+<pre><code class="language-sh"><span class="hljs-built_in">cd</span> /pfad/zu/Ihrem/Ordner
+(so siehts darin aus)
+.
+├── composer.phar (optional, wenn Sie dies manuell heruntergeladen haben)
+└── Dockerfile
+
+docker build -t php-composer-dev ./  <span class="hljs-comment"># &lt;--- &quot;.&quot; ist das aktuelle Verzeichnis</span>
+</code></pre>
+<p>Damit bauen Sie Ihr eigenes Image, namens <code>php-composer-dev</code>.</p>
+<p>Nach Abschluss des Builds können Sie dies prüfen:</p>
+<pre><code class="language-sh">docker images
+
+REPOSITORY             TAG       IMAGE ID       CREATED             SIZE
+php-composer-dev       latest    1b84c97b279c   1 minute ago        600MB
+</code></pre>
+<p>Sie sehen, dass automatisch der Tag &quot;latest&quot; gesetzt wurde. Wenn Sie mehrere Versionen Ihres Images erstellen wollen,
+können Sie den Tag beim Build angeben:</p>
+<pre><code class="language-sh">docker build -t php-composer-dev:v1.2.0 ./
+</code></pre>
+<p>Danach sehen Sie 2 verschiedene Versionen:</p>
+<pre><code class="language-sh">docker images
+
+REPOSITORY                                  TAG               IMAGE ID       CREATED             SIZE
+php-composer-dev                            latest            1b84c97b279c   1 minute ago        600MB
+php-composer-dev                            v1.2.0            28c77fa0a8e1   1 minute ago        600MB
+</code></pre>
+<h2 id="3-erstellen-eines-containers-mit-unserem-image">3. Erstellen eines Containers mit unserem Image</h2>
+<p>Nun da wir ein eigenes Image haben, können wir ganz einfach einen Container starten, und
+unsere SlimPHP-App damit ausliefern:</p>
+<pre><code class="language-sh">docker run -d --name slimtest -ti -p 8888:80 -v <span class="hljs-string">&quot;<span class="hljs-variable">${pwd}</span>/phpprojekt:/var/www/html&quot;</span> php-composer-dev
+</code></pre>
+<p>Die manuellen Schritte wie beim ersten Mal entfallen, wir haben nun bereits ein fix-fertig &quot;montiertes&quot; Image!</p>
+<p>Sie können genau so wie beim vorherigen Image darin weitere Kommandos ausführen:</p>
+<pre><code class="language-sh">PS&gt; docker <span class="hljs-built_in">exec</span> -ti slimtest bash
+
+sh&gt; composer require slim/slim:<span class="hljs-string">&quot;4.*&quot;</span>
+sh&gt; composer require guzzlehttp/psr7 <span class="hljs-string">&quot;^2&quot;</span>
+</code></pre>
+<p><strong>Warum führen wir die beiden Composer-Befehle erst jetzt, im laufenden Container aus, und nicht schon zur Zeit des Image-Builds?</strong></p>
+<h2 id="zusammenfassung">Zusammenfassung</h2>
+<p>Diese Aufgabe führt Sie Schritt-für-Schritt durch das Erstellen eines Dockerfiles und das Bauen eines Images damit durch. Überlegen Sie sich:</p>
+<ul>
+<li>Haben Sie alle Schritte verstanden?</li>
+<li>Wenn nicht: FRAGEN SIE! Diese Konzepte sind wichtig / grundlegend für das weitere Verständnis des Moduls.</li>
+</ul>
+
+            <script async src="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.js"></script>
+            
+        </body>
+        </html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Komplex&colon; Compose-&Uuml;bung&colon; WikiJS &plus; MariaDB</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="komplex-compose-übung-wikijs-mariadb">Komplex: Compose-Übung: WikiJS + MariaDB</h1>
+<p>Diese Übung baut auf dem Wissen aus der Bookstack-Übung auf. Sie sollen nun <strong>weitgehend selbständig</strong> eine Docker-Compose-Infrastruktur für WikiJS aufbauen.</p>
+<h2 id="ziel">Ziel</h2>
+<p>Sie erstellen einen Dienst, der <a href="https://js.wiki/">Wiki.js</a> zur Verfügung stellt. Wiki.js ist eine moderne, leistungsstarke Wiki-Software, geschrieben in Nodejs. Die Infrastruktur besteht aus:</p>
+<ul>
+<li><strong>Wiki.js</strong> - Die Wiki-Applikation</li>
+<li><strong>MariaDB</strong> - Datenbank-Backend für die Datenspeicherung</li>
+<li><strong>PHP Adminer</strong> - Web-Interface zur Inspektion und Verwaltung der Datenbank, in einem einzelnen PHP-File</li>
+</ul>
+<h2 id="schritt-1-recherche-der-images">Schritt 1: Recherche der Images</h2>
+<p>WikiJS kann auf verschiedenste Art installiert / betrieben werden. Recherchieren Sie auf <strong>WikiJS</strong> (<a href="https://js.wiki/">https://js.wiki/</a>), wie Sie die Applikation mit Docker Compose in Betrieb nehmen.</p>
+<ul>
+<li><strong>Wiki.js + MariaDB</strong>: Suchen Sie in der Dokumentation nach den Installations / Konfigurationsanleitungen</li>
+<li><strong>Adminer</strong>: Sie erstellen ein eigenes Dockerfile, welches Adminer konfiguriert, und binden dies dann als Compose-Dienst ein. Recherchieren Sie, wie Sie dies machen! (Tipp: Sie benötigen das offizielle PHP-Docker-Image dazu)</li>
+</ul>
+<p><strong>Tipp:</strong> Lesen Sie die Dokumentation der Images auf Docker Hub sorgfältig - dort finden Sie wichtige Hinweise zu:</p>
+<ul>
+<li>benötigten Umgebungsvariablen</li>
+<li>Port-Konfigurationen</li>
+<li>Volume-Mount-Points</li>
+</ul>
+<h2 id="schritt-2-architektur">Schritt 2: Architektur</h2>
+<p><strong>Planen Sie die Architektur Ihrer Infrastruktur.</strong> Beantworten Sie folgende Fragen:</p>
+<ul>
+<li>Welche Container benötigen Sie?</li>
+<li>Welche Ports müssen von aussen erreichbar sein?</li>
+<li>Welche Dienste müssen untereinander kommunizieren können?</li>
+<li>Welche Volumes werden für persistente Daten benötigt?</li>
+<li>Soll die Datenbank von aussen direkt erreichbar sein?</li>
+</ul>
+<p><strong>Erstellen Sie ein Architektur-Diagramm</strong>, das folgendes zeigt:</p>
+<ul>
+<li>Container</li>
+<li>Port-Mappings (Host → Container)</li>
+<li>Docker-Netzwerke und welche Container daran hängen</li>
+<li>Volumes und ihre Mount-Points</li>
+</ul>
+<p><strong>Abgabe als Bild</strong></p>
+<h2 id="schritt-3-compose-file-erstellen">Schritt 3: Compose-File erstellen</h2>
+<p>Erstellen Sie ein <code>docker-compose.yaml</code>-File in einem neuen Projektordner.</p>
+<h3 id="anforderungen">Anforderungen</h3>
+<p>Ihr Compose-File soll folgende Dienste definieren:</p>
+<h4 id="wikijs-service">wikijs-Service</h4>
+<ul>
+<li>Image: Das recherchierte Wiki.js-Image</li>
+<li>Umgebungsvariablen: Konfiguration für Datenbankverbindung (Host, Port, User, Passwort, Datenbank-Name)</li>
+<li>Port-Mapping: Wiki.js soll von aussen erreichbar sein</li>
+<li>Netzwerk: Zugriff auf die Datenbank</li>
+<li><strong>Recherchieren Sie die benötigten Umgebungsvariablen in der Wiki.js-Dokumentation!</strong></li>
+</ul>
+<h4 id="db-service-mariadb">db-Service (MariaDB)</h4>
+<ul>
+<li>Image: MariaDB</li>
+<li>Umgebungsvariablen: Root-Passwort, Datenbank-Name, User, Passwort</li>
+<li>Volume: Persistente Speicherung der Datenbank-Daten</li>
+<li>Netzwerk: Zugriff für Wiki.js und Adminer</li>
+<li>Port: <strong>NICHT</strong> von aussen erreichbar machen (Sicherheit!)</li>
+</ul>
+<h4 id="adminer-service">Adminer-Service</h4>
+<ul>
+<li>Image: Adminer</li>
+<li>Umgebungsvariablen: Konfiguration für Datenbankserver-Verbindung bereits vorkonfiguriert</li>
+<li>Port-Mapping: Adminer soll vom Browser erreichbar sein</li>
+<li>Netzwerk: Zugriff auf den Datenbank-Dienst</li>
+</ul>
+<h3 id="hilfreiche-ressourcen">Hilfreiche Ressourcen</h3>
+<ul>
+<li>Docker Compose File Reference: <a href="https://docs.docker.com/reference/compose-file/">https://docs.docker.com/reference/compose-file/</a></li>
+<li>Wiki.js Docker-Installation: <a href="https://docs.requarks.io/install/docker">https://docs.requarks.io/install/docker</a></li>
+<li>Docker Hub: <a href="https://hub.docker.com/">https://hub.docker.com/</a></li>
+</ul>
+<h2 id="schritt-4-starten-und-testen">Schritt 4: Starten und Testen</h2>
+<ol>
+<li>
+<p>Starten Sie Ihre Infrastruktur:</p>
+<pre><code class="language-bash">docker compose up -d
+</code></pre>
+</li>
+<li>
+<p>Überprüfen Sie, ob alle Container laufen:</p>
+<pre><code class="language-bash">docker compose ps
+</code></pre>
+</li>
+<li>
+<p>Bei Problemen: Logs inspizieren</p>
+<pre><code class="language-bash">docker compose logs [service-name]
+docker compose logs -f [service-name]  <span class="hljs-comment"># Live-Verfolgung</span>
+</code></pre>
+</li>
+</ol>
+<h2 id="schritt-5-konfiguration-und-verifikation">Schritt 5: Konfiguration und Verifikation</h2>
+<h3 id="wikijs-einrichten">Wiki.js einrichten</h3>
+<ol>
+<li>Öffnen Sie Wiki.js im Browser (welcher Port?)</li>
+<li>Durchlaufen Sie das Setup</li>
+<li>Erstellen Sie einen Admin-Account</li>
+<li>Legen Sie eine Test-Seite an</li>
+</ol>
+<h3 id="adminer-testen">Adminer testen</h3>
+<ol>
+<li>Öffnen Sie Adminer im Browser</li>
+<li>Die Datenbank sollte bereits vorkonfiguriert sein</li>
+<li>Verifizieren Sie, dass die Wiki.js-Datenbank existiert und Tabellen enthält</li>
+</ol>
+<h3 id="persistenz-testen">Persistenz testen</h3>
+<ol>
+<li>
+<p>Stoppen Sie die gesamte Infrastruktur:</p>
+<pre><code class="language-bash">docker compose down
+</code></pre>
+</li>
+<li>
+<p>Starten Sie erneut:</p>
+<pre><code class="language-bash">docker compose up -d
+</code></pre>
+</li>
+<li>
+<p>Prüfen Sie: Sind Ihre Wiki-Daten noch vorhanden?</p>
+</li>
+</ol>
+<h2 id="tests-akzeptanzkriterien">Tests / Akzeptanzkriterien</h2>
+<p>✓ Alle drei Dienste starten erfolgreich mit <code>docker compose up -d</code><br>
+✓ Wiki.js ist im Browser erreichbar und funktionsfähig<br>
+✓ Adminer ist im Browser erreichbar und zeigt die Wiki.js-Datenbank<br>
+✓ Die Datenbank ist NICHT direkt von aussen erreichbar<br>
+✓ Nach <code>docker compose down</code> und erneutem <code>up</code> bleiben die Daten persistent<br>
+✓ Logs zeigen keine kritischen Fehler</p>
+<h2 id="troubleshooting-tipps">Troubleshooting-Tipps</h2>
+<p>Falls etwas nicht funktioniert:</p>
+<ul>
+<li><strong>Container startet nicht:</strong> <code>docker compose logs [service-name]</code> prüfen</li>
+<li><strong>Verbindungsfehler:</strong> Netzwerk-Konfiguration und Service-Namen prüfen (Service-Namen sind die Hostnamen im Docker-Netzwerk!)</li>
+<li><strong>Daten gehen verloren:</strong> Volume-Konfiguration überprüfen</li>
+<li><strong>Port bereits belegt:</strong> Andere Port-Mappings wählen</li>
+</ul>
+<h2 id="abgabe-artefakte">Abgabe / Artefakte</h2>
+<ul>
+<li>Architektur-Diagramm (Schritt 2)</li>
+<li><code>docker-compose.yaml</code></li>
+<li>Screenshot: Funktionierendes Wiki.js mit mindestens einer Test-Seite</li>
+<li>Screenshot: Adminer mit sichtbarer Wiki.js-Datenbank</li>
+</ul>
+<h2 id="weiterführende-ressourcen">Weiterführende Ressourcen</h2>
+<ul>
+<li>Wiki.js Dokumentation: <a href="https://docs.requarks.io/">https://docs.requarks.io/</a></li>
+<li>Docker Compose Dokumentation: <a href="https://docs.docker.com/compose/">https://docs.docker.com/compose/</a></li>
+<li>MariaDB Docker Image: <a href="https://hub.docker.com/_/mariadb">https://hub.docker.com/_/mariadb</a></li>
+<li>Adminer Docker Image: <a href="https://hub.docker.com/_/phpmyadmin">https://hub.docker.com/_/phpmyadmin</a></li>
+</ul>
+
+            
+            
+        </body>
+        </html>

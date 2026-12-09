@@ -76,7 +76,9 @@ Es gibt diverse Gründe, warum wir eigene Docker-Images bauen wollen:
 * **Es gibt einen gewünschten Dienst noch nicht als Image:**<br>
   Sie wollen Ihren eigenen Dienst als Image anbieten, diesen gibt es aber noch nicht
 * **Aktualisieren von veralteten Images:**<br>
-  Sie benötigen aktualisierte Versionen von Tools, das Ursprungs-Image bietet aber nur veraltete Versionen
+* **Verpacken von ganzen Applikationen in Container**<br>
+  Fast die wichtigste Anwendung ist das Verpacken ganzer Applikationen IN das Image, sodass z.B. gar keine externen Volumes mehr benötigt werden.
+  Das ist das Standardvorgehen bei "_cloud native_"-Applikationen.
 
 Aber wie machen wir nun unser eigenes Image?
 </div>
@@ -263,8 +265,8 @@ sh> composer require guzzlehttp/psr7 "^2"
 | `RUN <linux-befehl>` | Führt Linux-Befehle während des Builds aus |
 | `COPY <lokales-file> <container-file>` | Kopiert Dateien/Verzeichnisse vom lokalen System in den Container |
 | `WORKDIR <container-pfad>` | Setzt das aktuelle Arbeitsverzeichnis im Container |
-| `ENV` | Definiert Umgebungsvariablen |
-| `ARG` | Definiert Build-Zeit-Variablen |
+| `ENV` | Definiert Umgebungsvariablen, welche zur Laufzeit des Containers zur Verfügung stehen |
+| `ARG` | Definiert Build-Zeit-Variablen, welche zur Zeit des Image-Bauens zur Verfügung stehen |
 | `CMD` | Definiert das Start-Kommando für den Container (Optional, nur wenn von Parent-Image überschrieben werden soll) |
 
 ### Bau des Images

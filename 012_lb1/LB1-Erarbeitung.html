@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Pr&uuml;fung M347 - Dienste mit Containern</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="prüfung-m347-dienste-mit-containern">Prüfung M347 - Dienste mit Containern</h1>
+<h2 id="neu-durchführung-als-schriftliche-einzelprüfung-auf-papier">Neu: Durchführung als schriftliche Einzelprüfung auf Papier</h2>
+<p>Grund: Mittlerweile können die Schüler die Prüfung (Docker-Wissensfragen sowie Docker-Befehle / Docker-Files) einfach von einer LLM generieren lassen.
+Die Prüfung ist somit obsolet.</p>
+<p>Neu wird die Prüfung schriftlich auf Papier durchgeführt.</p>
+<p><strong>Vorgaben:</strong></p>
+<ul>
+<li>Zeit: 90min- Planen für 60min (durchschnittlicher Schüler): bessere Schüler sind eher schneller, langsamere haben 90min Zeit.</li>
+<li>Prüfungsfragen können sein:
+<ul>
+<li>Multiple-Choice (z.B. 2 aus 5 sind richtig)</li>
+<li>Lückentexte und Lücken-Code (z.B. Docker-Befehl oder Dockerfile, docker-compose-file mit Lücken)</li>
+<li>Begriffe-Zuordnungen ( Liste mit Konzepten / Fragen, mit richtiger Zuordnung von Begriffen)</li>
+<li>Freitext-Fragen zu Wissensthemen (z.B. &quot;Was ist der wichtigste Unterschied zwischen einem Container und einem Image&quot;)</li>
+<li>Fragen zu Architektur-Diagrammen: z.B. Erstellen Sie einen Docker-Befehl, der das gezeigte Diagramm umsetzt</li>
+<li>Diagramme zeichnen / Teildiagramme: Docker-Architektur nach textueller Vorgabe als (Teil-)Diagramm mit korrekter Beschriftung umsetzen</li>
+<li>Es sollen keine ganzen Dockerfiles / Compose-Files von Hand erstellt werden müssen. Wenn, dann Lückentexte.</li>
+</ul>
+</li>
+<li>Die Prüfung soll in etwa in folgende Teile aufgeteilt sein:
+<ul>
+<li>
+<ol>
+<li>Teil, einfacher: Wissensfragen, als Einstieg</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Teil: Abfrage von Docker-Konzepten anhand docker-Befehlen und/oder Lücken-Dockerfiles (z.B. Ergänzen von vorgegebenen Teil-Befehlen zum Erstellen von Containern)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Teil: Anwenden von Wissen: komplexere Zusammenhänge und Architektur (docker compose, Architekturfragen)</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>Prüfungsstoff ist alles Docker-Wissen ab Lektion 004 (Grundlagen Container) bis und mit Lektion 010 (docker compose). Die Lektionen 001-003 dienen als Basiswissen, das vorausgesetzt wird (aber auch mit einbezogen werden darf).</li>
+</ul>
+<h2 id="nach-lektion-10-docker-compose">Nach Lektion 10: Docker Compose</h2>
+<p><strong>Dauer:</strong> 90 Minuten verfügbar (ca. 60 Min. Arbeit möglich)<br>
+<strong>Art:</strong> Papierprüfung ohne Unterlagen und Computerzugriff<br>
+<strong>Zielgruppe:</strong> Schüler nach Lektionen 4-10 (Linux, Netzwerk, Docker, Volumes, Dockerfiles, Docker Compose)</p>
+<hr>
+<h1 id="prüfung-m347-dienste-mit-containern-1">Prüfung M347 - Dienste mit Containern</h1>
+<h2 id="aufgabenstellung">Aufgabenstellung</h2>
+<p>Dies ist eine Wissensprüfung, welche Sie mittels <strong>SafeExam-Browser</strong> durchführen.</p>
+<h2 id="generelle-regelung">Generelle Regelung</h2>
+<ul>
+<li>Die Prüfung MUSS im SafeExam-Browser gelöst werden.</li>
+<li>Es sind <strong>keine Unterlagen</strong> erlaubt: <strong>kein Handy, kein Internet, keine Notizen, keine KI/LLM, keine weiteren Nachschlagemöglichkeiten</strong>.</li>
+<li>Ein Nachsehen/Austausch von Informationen auf irgendwelchen Wegen während der Prüfung oder des Abschlusstests hat den sofortigen Abbruch der Prüfung zur Folge. <strong>Die Prüfung wird für Sender/in UND Empfänger/in mit Note 1 bewertet.</strong></li>
+</ul>
+<p><strong>Gesamtzeit: 2 Lektionen (90min), zählt zu 50% zur Modulnote</strong></p>
+<p><strong>Bewertung</strong></p>
+<p>60 % richtig = Note 4.0 (Formel: (5*Punktzahl / Gesamtpunktzahl) + 1)</p>
+<h2 id="testbedingungen">Testbedingungen:</h2>
+<ul>
+<li>Die Prüfung MUSS im SafeExam-Browser gelöst werden.</li>
+<li>Es sind keine Unterlagen erlaubt: kein Handy, kein Internet, keine KI/LLM, keine Notizen, keine weiteren Nachschlagemöglichkeiten.</li>
+<li>Ein Nachsehen/Austausch von Informationen auf irgendwelchen Wegen während der Prüfung oder des Abschlusstests hat den sofortigen Abbruch der Prüfung zur Folge.</li>
+<li><strong>Die Prüfung wird für Sender/in UND Empfänger/in mit Note 1 bewertet.</strong></li>
+</ul>
+<p><strong>Name:</strong> ____________________________  <strong>Datum:</strong> ____________________________</p>
+<p><strong>Zeit:</strong> 90 Minuten
+<strong>Erlaubte Hilfsmittel:</strong> Keine</p>
+<hr>
+<h2 id="teil-1-wissensfragen">Teil 1: Wissensfragen</h2>
+<h3 id="aufgabe-11-multiple-choice">Aufgabe 1.1: Multiple Choice</h3>
+<p><strong>Kreuzen Sie die korrekten Aussagen an. Pro Frage können eine oder mehrere Antworten richtig sein.</strong></p>
+<p><strong>a) Welche Aussagen zu Containern vs. Virtuellen Maschinen sind korrekt? (5 Punkte)</strong></p>
+<p>[ ] Container emulieren eine komplette Hardware-Umgebung
+[ ] Container teilen sich den Kernel des Host-Betriebssystems
+[ ] Virtuelle Maschinen benötigen einen Hypervisor
+[ ] Container benötigen zwingend ein eigenes Betriebssystem pro Container
+[ ] Container sind in der Regel ressourcenintensiver als VMs</p>
+<p><strong>b) Welche der folgenden Komponenten gehören zur Docker-Architektur? (6 Punkte)</strong></p>
+<p>[ ] Hypervisor
+[ ] Docker Host
+[ ] Image
+[ ] Virtual Machine
+[ ] Container
+[ ] BIOS</p>
+<p><strong>c) Was passiert beim Befehl <code>docker run nginx</code>? (5 Punkte)</strong></p>
+<p>[ ] Es wird automatisch ein neues Image namens &quot;nginx&quot; erstellt
+[ ] Falls das Image lokal nicht vorhanden ist, wird es vom Docker Hub heruntergeladen
+[ ] Ein neuer Container wird basierend auf dem nginx-Image erstellt und gestartet
+[ ] Der Container wird automatisch im Vordergrund mit interaktiver Shell gestartet
+[ ] Das nginx-Image wird aus dem lokalen Cache gelöscht</p>
+<p><strong>d) Wann bzw. warum benötige ich ein Docker-Network? (5 Punkte)</strong></p>
+<p>[ ] Damit Container untereinander über ihre Container-Namen kommunizieren können (DNS-Auflösung)
+[ ] Damit Container Zugriff auf das Internet erhalten
+[ ] Um Container voneinander zu isolieren und nur gezielt miteinander kommunizieren zu lassen
+[ ] Damit Container auf dem Host-System sichtbar werden und per Port-Mapping erreichbar sind
+[ ] Damit Docker-Images schneller aus dem Docker Hub heruntergeladen werden</p>
+<hr>
+<h3 id="aufgabe-12-begriffe-zuordnung-6-punkte">Aufgabe 1.2: Begriffe-Zuordnung (6 Punkte)</h3>
+<p><strong>Ordnen Sie die Begriffe (A-F) den passenden Beschreibungen (1-6) zu.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A) Image</td>
+<td>1) Speichert Daten persistent, von Docker verwaltet, ohne direkten Host-Zugriff</td>
+</tr>
+<tr>
+<td>B) Container</td>
+<td>2) Unveränderliche Vorlage mit allen Dateien und Konfigurationen für eine Anwendung</td>
+</tr>
+<tr>
+<td>C) Docker Hub</td>
+<td>3) Ermöglicht die Namensauflösung zwischen Containern</td>
+</tr>
+<tr>
+<td>D) Bind Mount</td>
+<td>4) Laufende Instanz eines Images mit isolierter Umgebung</td>
+</tr>
+<tr>
+<td>E) Managed Volume</td>
+<td>5) Verbindet ein lokales Host-Verzeichnis mit einem Container-Pfad</td>
+</tr>
+<tr>
+<td>F) Docker Network DNS</td>
+<td>6) Zentrale Registry zum Speichern und Teilen von Images</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ihre Zuordnung:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Beschreibung-Nr.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A)</td>
+<td>____</td>
+</tr>
+<tr>
+<td>B)</td>
+<td>____</td>
+</tr>
+<tr>
+<td>C)</td>
+<td>____</td>
+</tr>
+<tr>
+<td>D)</td>
+<td>____</td>
+</tr>
+<tr>
+<td>E)</td>
+<td>____</td>
+</tr>
+<tr>
+<td>F)</td>
+<td>____</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="aufgabe-13-freitext-fragen">Aufgabe 1.3: Freitext-Fragen</h3>
+<p><strong>a) Erklären Sie in 2-3 Sätzen den Hauptunterschied zwischen einem Docker Image und einem Docker Container. (3 Punkte)</strong></p>
+<hr>
+<hr>
+<hr>
+<p><strong>b) Nennen Sie zwei Vorteile von Docker Networks gegenüber dem Default-Netzwerk. (4 Punkte)</strong></p>
+<ol>
+<li>
+<hr>
+</li>
+<li>
+<hr>
+</li>
+</ol>
+<p><strong>c) Wann würden Sie einen Bind Mount verwenden und wann ein Managed Volume? Nennen Sie je ein Beispiel-Szenario. (4 Punkte)</strong></p>
+<p>Bind Mount: _________________________________________________________________</p>
+<hr>
+<p>Managed Volume: _____________________________________________________________</p>
+<hr>
+<hr>
+<h2 id="teil-2-docker-befehle-und-dockerfiles">Teil 2: Docker-Befehle und Dockerfiles</h2>
+<h3 id="aufgabe-21-lückentext-docker-befehle-12-punkte-1-pt-pro-lücke">Aufgabe 2.1: Lückentext Docker-Befehle (12 Punkte, 1 Pt. pro Lücke)</h3>
+<p><strong>Ergänzen Sie die fehlenden Teile der Docker-Befehle.</strong></p>
+<p><strong>a) Einen nginx-Container im Hintergrund starten, mit dem Namen &quot;webserver&quot; und Port-Mapping des Container-Ports 80 auf den Host-Port 8080:</strong></p>
+<pre><code>docker _______ -d --name _____________ -p _______:_______ nginx
+</code></pre>
+<p><strong>b) Alle laufenden UND gestoppten Container anzeigen:</strong></p>
+<pre><code>docker ____  _______
+</code></pre>
+<p><strong>c) Ein neues Docker-Netzwerk namens &quot;backend-net&quot; erstellen:</strong></p>
+<pre><code>docker _____________    ____________  backend-net
+</code></pre>
+<p><strong>d) Einen Container mit dem Netzwerk &quot;backend-net&quot; und einem Managed Volume &quot;db-data&quot; starten, das im Container unter /var/lib/mysql gemountet wird:</strong></p>
+<pre><code>docker run -d --name mysql-db \
+
+    --______________=_____________ \
+
+    -v _____________:____________ \
+    mysql:latest
+</code></pre>
+<hr>
+<h3 id="aufgabe-22-dockerfile-mit-lücken-12-punkte">Aufgabe 2.2: Dockerfile mit Lücken (12 Punkte)</h3>
+<p><strong>Das folgende Dockerfile erstellt ein PHP-Entwicklungsimage. Ergänzen Sie die fehlenden Anweisungen.</strong></p>
+<pre><code class="language-dockerfile"><span class="hljs-comment"># Basis-Image: PHP 8.4 mit Apache Webserver</span>
+
+_____________ php:<span class="hljs-number">8.4</span>-apache
+
+<span class="hljs-comment"># Ausführen eines Befehls beim Bauen des Images: Installieren von git und unzip mittels apt</span>
+
+_____________ apt update &amp;&amp; apt install -y git unzip
+
+<span class="hljs-comment"># Lokale Datei composer.phar ins Image kopieren nach /usr/local/bin/composer</span>
+
+_____________ composer.phar /usr/local/bin/composer
+
+<span class="hljs-comment"># Arbeitsverzeichnis auf /var/www/html setzen</span>
+
+_____________ /var/www/html
+
+<span class="hljs-comment"># Umgebungsvariable APP_MODE auf &quot;development&quot; setzen</span>
+
+_____________ APP_MODE=development
+
+<span class="hljs-comment"># beim Start des Containers den Befehl `httpd-foreground` ausführen</span>
+
+_____________ [<span class="hljs-string">&quot;httpd-foreground&quot;</span>]
+</code></pre>
+<hr>
+<h3 id="aufgabe-23-docker-befehl-anhand-diagramm-12-punkte">Aufgabe 2.3: Docker-Befehl anhand Diagramm (12 Punkte)</h3>
+<p><strong>Betrachten Sie das folgende Architektur-Diagramm und schreiben Sie den passenden <code>docker run</code>-Befehl:</strong></p>
+<pre><code>┌─────────────────────────────────────────────────────────┐
+│                     Docker Host                          │
+│                                                          │
+│   ┌─────────────────────────────────────────────────┐   │
+│   │            Container: &quot;php-dev&quot;                  │   │
+│   │            Image: php:8.4-apache                 │   │
+│   │                                                  │   │
+│   │   Container-Port: 80  ◄──────  Host-Port: 8888  │   │
+│   │                                                  │   │
+│   │   /var/www/html  ◄──────  C:\webprojekt         │   │
+│   │   (Bind Mount)                                   │   │
+│   │                                                  │   │
+│   │   Netzwerk: dev-network                          │   │
+│   └─────────────────────────────────────────────────┘   │
+│                                                          │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>Schreiben Sie den vollständigen docker run Befehl:</strong></p>
+<pre><code>docker run ________________________________________________________________
+
+___________________________________________________________________________
+
+___________________________________________________________________________
+</code></pre>
+<hr>
+<h2 id="teil-3-docker-compose-und-architektur-30-punkte">Teil 3: Docker Compose und Architektur (30 Punkte)</h2>
+<h3 id="aufgabe-31-docker-compose-lückentext-12-punkte">Aufgabe 3.1: Docker Compose Lückentext (12 Punkte)</h3>
+<p><strong>Ergänzen Sie das folgende docker-compose.yaml für eine Webapplikation mit PHP und MySQL:</strong></p>
+<p>Exponiert werden soll der Port 80 des Webserver-Containers auf Port 8080 des Hosts:</p>
+<pre><code class="language-yaml"><span class="hljs-comment"># Definition der Services</span>
+
+<span class="hljs-attr">_____________:</span>
+
+  <span class="hljs-comment"># PHP Webserver Service</span>
+  <span class="hljs-attr">webserver:</span>
+    <span class="hljs-comment"># verwendetes Image definieren:</span>
+    <span class="hljs-attr">_____________:</span> <span class="hljs-string">php:8.4-apache</span>
+
+    <span class="hljs-comment"># Port-Mapping:</span>
+    <span class="hljs-attr">_____________:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&quot;____________&quot;</span>
+
+    <span class="hljs-comment"># Bind-Volume von lokalem Folder:</span>
+    <span class="hljs-attr">_____________:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">./src:/var/www/html</span>
+
+    <span class="hljs-comment"># Abhängig von Datenbank-Container:</span>
+    <span class="hljs-attr">_____________:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">database</span>
+
+    <span class="hljs-comment"># verwendetes gemeinsames Netzwerk:</span>
+    <span class="hljs-attr">networks:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">_______________</span>
+
+  <span class="hljs-comment"># MySQL Datenbank Service</span>
+  <span class="hljs-attr">database:</span>
+
+    <span class="hljs-attr">_____________:</span> <span class="hljs-string">mysql:8.0</span>
+    <span class="hljs-attr">environment:</span>
+      <span class="hljs-attr">MYSQL_ROOT_PASSWORD:</span> <span class="hljs-string">secret123</span>
+      <span class="hljs-attr">MYSQL_DATABASE:</span> <span class="hljs-string">myapp</span>
+
+    <span class="hljs-comment"># verwendetes DB-Data-Volume</span>
+    <span class="hljs-attr">_____________:</span>
+
+      <span class="hljs-bullet">-</span> <span class="hljs-string">_____________:/var/lib/mysql</span>
+
+    <span class="hljs-comment"># verwendetes gemeinsames Netzwerk:</span>
+    <span class="hljs-attr">_____________:</span> 
+      <span class="hljs-bullet">-</span> <span class="hljs-string">app-network</span>
+
+<span class="hljs-comment"># Definition der Netzwerke</span>
+<span class="hljs-attr">networks:</span>
+  <span class="hljs-attr">app-network:</span> {}
+
+<span class="hljs-comment"># Definition der Volumes</span>
+
+<span class="hljs-attr">_____________:</span>
+  <span class="hljs-attr">db-data:</span> {}
+</code></pre>
+<hr>
+<h3 id="aufgabe-32-architektur-fragen-9-punkte">Aufgabe 3.2: Architektur-Fragen (9 Punkte)</h3>
+<p><strong>a) Erklären Sie, warum im obigen docker-compose.yaml der Webserver vom Database-Service abhängig ist (depends_on). Was bewirkt dies? (3 Punkte)</strong></p>
+<hr>
+<hr>
+<hr>
+<p><strong>b) Im docker-compose.yaml wird für die Datenbank ein Volume &quot;db-data&quot; verwendet. Warum ist dies wichtig? Was würde passieren, wenn dieses Volume fehlen würde? (3 Punkte)</strong></p>
+<hr>
+<hr>
+<hr>
+<p><strong>c) Beide Services sind im Netzwerk &quot;app-network&quot; definiert. Wie kann der PHP-Container die Datenbank erreichen? Welchen Hostnamen verwendet er? (3 Punkte)</strong></p>
+<hr>
+<hr>
+<hr>
+<h3 id="aufgabe-33-diagramm-zeichnen-12-punkte">Aufgabe 3.3: Diagramm zeichnen (12 Punkte)</h3>
+<p><strong>Zeichnen Sie ein Architektur-Diagramm für folgende Beschreibung:</strong></p>
+<p>Ein Dienst besteht aus 2 Docker-Containern:</p>
+<ul>
+<li>Container &quot;nginx-proxy&quot; (Image: nginx): nginx fungiert als Reverse-Proxy für den App-Server, und hört auf den TCP-Port 80 (im Container). Der Dienst soll von Aussen über den Port 8888 erreichbar sein.</li>
+<li>Container &quot;app-server&quot; (Image: node:18): Dies ist der Applikationsserver, der vom Reverse-Proxy angefragt wird. Er soll von aussen nicht direkt erreichbar sein (hört auch auf Port 80)</li>
+<li>Der App-Container startet die Datei &quot;/app/server.js&quot;, welche über einen Bind-Mount vom Host eingebunden wird.</li>
+<li>Die beiden Container sind mit einem dedizierten Docker-Netzwerk verbunden</li>
+<li>Der Container &quot;app-server&quot; speichert seine Logfiles unter /app/logs. Diese Logs sollen vom Container-Host aus ebenfalls gelesen werden können.</li>
+</ul>
+<p><strong>Zeichnen Sie das Diagramm mit allen Komponenten und Beschriftungen. Ergänzen Sie Werte, welche im Text nicht explizit angegeben wurden, mit einer eigenen Wahl!</strong></p>
+<pre><code>┌──────────────────────────────────────────────────────────────────────────┐
+│                                                                            │
+│                                                                            │
+│                                                                            │
+│                                                                            │
+│                                                                            │
+│                                                                            │
+│                                                                            │
+│                                                                            │
+│                                                                            │
+│                                                                            │
+│                                                                            │
+│                                                                            │
+│                                                                            │
+│                                                                            │
+│                                                                            │
+└──────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr>
+<h2 id="punkteübersicht-todo-anpassen">Punkteübersicht (TODO, ANPASSEN!)</h2>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Aufgabe</th>
+<th>Punkte möglich</th>
+<th>Punkte erreicht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.1 Multiple Choice</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.2 Begriffe-Zuordnung</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.3 Freitext-Fragen</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.1 Lückentext Befehle</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.2 Dockerfile Lücken</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.3 Befehl aus Diagramm</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>3.1 Compose Lückentext</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>3.2 Architektur-Fragen</td>
+<td>9</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>3.3 Diagramm zeichnen</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>90</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> ________________</p>
+<hr>
+<h2 id="lösungen-für-lehrperson-todo-anpassen">Lösungen (für Lehrperson, TODO: ANPASSEN)</h2>
+<h3 id="teil-1">Teil 1</h3>
+<p><strong>1.1 Multiple Choice:</strong></p>
+<ul>
+<li>a) Container teilen sich den Kernel des Host-Betriebssystems; Virtuelle Maschinen benötigen einen Hypervisor</li>
+<li>b) Docker Host; Image; Container</li>
+<li>c) Falls das Image lokal nicht vorhanden ist, wird es vom Docker Hub heruntergeladen; Ein neuer Container wird basierend auf dem nginx-Image erstellt und gestartet</li>
+<li>d) Damit Container untereinander über ihre Container-Namen kommunizieren können (DNS-Auflösung); Um Container voneinander zu isolieren und nur gezielt miteinander kommunizieren zu lassen</li>
+</ul>
+<p><strong>1.2 Begriffe-Zuordnung:</strong>
+A=2, B=4, C=6, D=5, E=1, F=3</p>
+<p><strong>1.3 Freitext-Fragen:</strong></p>
+<ul>
+<li>a) Ein Image ist eine unveränderliche Vorlage/Blaupause, die alle Dateien und Konfigurationen enthält. Ein Container ist eine laufende Instanz eines Images, in der die Anwendung tatsächlich ausgeführt wird. Aus einem Image können mehrere Container erstellt werden.</li>
+<li>b) 1) DNS-Namensauflösung: Container können sich gegenseitig über Container-Namen erreichen. 2) Netzwerk-Isolation: Container in verschiedenen Netzwerken können nicht miteinander kommunizieren (Sicherheit).</li>
+<li>c) Bind Mount: Für Entwicklungsumgebungen, wenn Code lokal editiert und im Container ausgeführt werden soll. Managed Volume: Für Datenbankdaten, die persistent sein müssen aber keinen direkten Host-Zugriff benötigen.</li>
+</ul>
+<h3 id="teil-2">Teil 2</h3>
+<p><strong>2.1 Lückentext Docker-Befehle:</strong></p>
+<ul>
+<li>a) <code>docker run -d --name webserver -p 8080:80 nginx</code></li>
+<li>b) <code>docker ps -a</code></li>
+<li>c) <code>docker network create backend-net</code></li>
+<li>d) <code>--network=backend-net</code> und <code>-v db-data:/var/lib/mysql</code></li>
+</ul>
+<p><strong>2.2 Dockerfile:</strong></p>
+<pre><code class="language-dockerfile"><span class="hljs-keyword">FROM</span> php:<span class="hljs-number">8.4</span>-apache
+<span class="hljs-keyword">RUN</span><span class="language-bash"> apt update &amp;&amp; apt install -y git unzip</span>
+<span class="hljs-keyword">COPY</span><span class="language-bash"> composer.phar /usr/local/bin/composer</span>
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> /var/www/html</span>
+<span class="hljs-keyword">ENV</span> APP_ENV=development
+<span class="hljs-keyword">CMD</span><span class="language-bash"> | ENTRYPOINT [<span class="hljs-string">&quot;httpd-foreground&quot;</span>]</span>
+</code></pre>
+<p><strong>2.3 Docker-Befehl:</strong></p>
+<pre><code>docker run -d --name php-dev -p 8888:80 -v C:\webprojekt:/var/www/html --network=dev-network php:8.4-apache
+</code></pre>
+<h3 id="teil-3">Teil 3</h3>
+<p><strong>3.1 Docker Compose:</strong></p>
+<pre><code class="language-yaml"><span class="hljs-attr">services:</span>
+  <span class="hljs-attr">webserver:</span>
+    <span class="hljs-attr">ports:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&quot;8080:80&quot;</span>
+    <span class="hljs-attr">depends_on:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">database</span>
+  <span class="hljs-attr">database:</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-string">mysql:8.0</span>
+    <span class="hljs-attr">volumes:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">db-data:/var/lib/mysql</span>
+<span class="hljs-attr">volumes:</span>
+  <span class="hljs-attr">db-data:</span> {}
+</code></pre>
+<p><strong>3.2 Architektur-Fragen:</strong></p>
+<ul>
+<li>a) depends_on stellt sicher, dass der Database-Container vor dem Webserver-Container gestartet wird. Der Webserver benötigt die Datenbank, um korrekt zu funktionieren.</li>
+<li>b) Das Volume sorgt für Persistenz der Datenbank-Daten. Ohne Volume würden alle Daten beim Löschen/Neuerstellen des Containers verloren gehen.</li>
+<li>c) Der PHP-Container kann die Datenbank über den Service-Namen &quot;database&quot; erreichen. Docker Compose stellt automatisch DNS-Auflösung bereit.</li>
+</ul>
+<p><strong>3.3 Diagramm:</strong> (Bewertungskriterien)</p>
+<ul>
+<li>Docker Host als äusserer Rahmen (2 Pt)</li>
+<li>Beide Container mit korrekten Namen und Images (4 Pt)</li>
+<li>Port-Mapping bei nginx-proxy, beide Ports innen/aussen korrekt (2 Pt)</li>
+<li>Netzwerk mit Benennung mit beiden Containern verbunden (2 Pt)</li>
+<li>Volume als bind-mount in lokales Dir korrekt beim app-server (4 Pt: Bind mount, lokales dir, remote-dir, richtiger Container)</li>
+</ul>
+
+            
+            
+        </body>
+        </html>

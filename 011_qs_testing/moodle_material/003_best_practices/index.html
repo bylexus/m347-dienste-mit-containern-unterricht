@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&Uuml;bung zu Best Practices&comma; Linting&comma; Security-Checks</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="übung-zu-best-practices-linting-security-checks">Übung zu Best Practices, Linting, Security-Checks</h1>
+<p>Zu professionell entwickelten Containern gehört auch das Einhalten von &quot;<strong>Best Practices</strong>&quot; sowie das
+<strong>Prüfen von Sicherheitslücken</strong> in Ihren Images.</p>
+<h2 id="best-practices">Best Practices</h2>
+<p>Beim Entwickeln von Dockerfiles gibt es Vorgehensweisen und Dinge, die Sie beachten sollten, wenn Sie eigene Images mit Dockerfiles kreieren.</p>
+<p>Docker hat dazu auch Guidelines dokumentiert:</p>
+<p><a href="https://docs.docker.com/build/building/best-practices/">https://docs.docker.com/build/building/best-practices/</a></p>
+<p>Ein Tool, welches diese Empfehlungen prüft, ist <strong>hadolint</strong>:</p>
+<p><a href="https://github.com/hadolint/hadolint">https://github.com/hadolint/hadolint</a></p>
+<p>Unter <strong>&quot;Linting&quot;</strong> versteht man das Analysieren von Code zum Einhalten von Best Practices, Formatierungs-Vorgaben, etc.</p>
+<ol>
+<li>Installieren Sie <strong>hadolint</strong>, wie auf der Projektseite beschrieben (oder laden Sie das Docker-Image)</li>
+<li>Prüfen Sie das / die Dockerfile(s) eines Ihrer Compose-Projekte mittels <code>hadolint</code></li>
+<li>Verstehen Sie den Output des Tools? Schlagen Sie gegebenenfalls im Netz nach, was gemeint ist!</li>
+<li>Korrigieren Sie Ihr Dockerfile, wenn Sie sinnvolle Findings erhalten haben.</li>
+</ol>
+<h2 id="security-scans">Security Scans</h2>
+<p><strong>Trivy</strong> ist ein Vulnerability Scanner für Code, Konfiguration, Container-Images und -Deployments. Es scannt Ihr Projekt nach bekannten Security-Lücken, offenen Geheimnissen (Passwörter, API-Keys etc.) oder Fehlkonfigurationen, und gibt dieses aus:</p>
+<p><a href="https://trivy.dev/">https://trivy.dev/</a></p>
+<ol>
+<li>Installieren Sie <strong>trivy</strong>, wie auf der Projektseite beschrieben (oder laden Sie das Docker-Image)</li>
+<li>Lassen Sie eines Ihrer Images durch den Scanner laufen, und prüfen Sie den Output</li>
+<li>Verstehen Sie den Output des Tools? Schlagen Sie gegebenenfalls im Netz nach, was gemeint ist!</li>
+<li>Gibt es Dinge, die Sie korrigieren / aktualisieren können? Gibt es Security-Findings, die Sie &quot;flicken&quot; können? Wenden Sie diese an!</li>
+</ol>
+
+            
+            
+        </body>
+        </html>
