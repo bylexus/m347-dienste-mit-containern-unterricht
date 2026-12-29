@@ -20,7 +20,7 @@ Für diese Übung müssen Sie sich einen Partner suchen, mit dem Sie zusammen ei
 
     `nc -vl 9999`
 
-	Das startet Netcat, öffnet einen TCP-Port auf 9999, und wartet auf einkommende Daten, welche der Dienst dann einfach wieder retourniert (= echo)
+	Das startet Netcat, öffnet einen TCP-Port auf 9999, und wartet auf eingehende Daten, welche der Dienst dann einfach wieder retourniert (= echo)
 
 ## Anleitung für Client-Seite
 
@@ -29,7 +29,7 @@ Für diese Übung müssen Sie sich einen Partner suchen, mit dem Sie zusammen ei
 
     `docker run --rm -ti jonlabelle/network-tools bash`
 
-3. Prüfen Sie mittels nmap, ob der gewünsche Port beim Kameraden geöffnet ist:
+3. Prüfen Sie mittels nmap, ob der gewünschte Port beim Kameraden geöffnet ist:
 
     `nmap -sT -p 9999 192.168.xxx.yyy`
 	

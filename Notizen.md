@@ -7,12 +7,12 @@ Folgende Arbeiten sind für ein neues Semester jeweils zu erledigen:
 + Sicherung / Tagging des Repos git@github.com:bylexus/m347-dienste-mit-containern-unterricht.git (Unterrichtsunterlagen)
   + jeweils mit dem Stand des alten Semesters taggen (endzustand)
   + neuen Branch für neues Semester anlegen
-+ Semesterplan erstellen
+- Semesterplan erstellen
   + 002_Unterrichtsplanung/index.html
-  + PDF dazu für Marco (rest ist direkt html online)
+  - PDF dazu für Marco (rest ist direkt html online)
 - Foliensatz aktualisieren:
-  - Wochen durchsehen
-  + Bis Woche 5 erledigt
+  - Wochen durchsehen:
+    - ok: 1,2 
   - Links etc. aktualisieren
 - Moodle-Daten aktualisieren
   - neuen Foliensatz hochladen
@@ -40,9 +40,9 @@ Neu- resp. Umgestaltung des Moduls vorsehen? Ideen?
 
 Da Prüfungen mit LLM ziemlich witzlos sind, werde ich das Modul etwas anders gestalten:
 
-anstatt wie vorgesehen 2 LBs + 1 Mini-Projekt:
+anstatt wie vorgesehen 2 LBs - 1 Mini-Projekt:
 
-- 1 LB schriftlich AUF PAPIER!
+- 1 LB schriftlich SafeExam, ohne Unterlagen!
 - danach 1 (etwas längere, ca. 3-4 Lektionen?) Projektarbeit
 - ohne 20% Zusatz-Bewertung
 
@@ -136,7 +136,7 @@ ca. 18 Lektionen (ev. nur 17?)
 005: Netzwerke, Verbinden von Containern
      am Beispiel Netcat, 2 http-container mit nginx-front-Proxy / Load-Balancing (schauen, was von den alten Lektionen passt), host lookup per name
      Aufzeichnen der Architektur mit PlantUML
-006+007: Volumes, bind/managed volume mount, am Beispiel:
+006-007: Volumes, bind/managed volume mount, am Beispiel:
      - simpler debian-Container
      - simpler container mit Möglichkeiten für beide Arten von Volumes: https://github.com/bpatrik/pigallery2
      - MariaDB-Server, Adminer, 
@@ -185,7 +185,7 @@ Es wird eine Dokumentation erwartet und BEWERTET (20%-Anteil an Modul)
 013:
 014: L1: Vorstellen/Zeigen Mini-Projekt, L2: Qualitätssicherung
 015: QS, Testing, Doku
-016: LB 2 (mehrere Dienste, docker compose. ev. frontend: form, backend: form-store + email)
+016: LB 2 (mehrere Dienste, docker compose. ev. frontend: form, backend: form-store - email)
         - z.b.: architektur entwerfen für: M293 mit Formular-Backend-Dienst (was, das einfach Formuladaten entgegennimmt)
           (z.B. Formodoro: <https://github.com/Trel725/formodoro>)
 017: Bonusthemen, siehe letztes Jahr
@@ -223,14 +223,14 @@ Warum gut: Schüler bekommen einen realistischen Blick auf den Berufseinstieg. K
 
 TODO:
 
-+ Jahresplan fertigstellen
+- Jahresplan fertigstellen
 - alle Themen erarbeiten
-+ Lektion 006: Moodle-Übung zum Thema MySQL + PHPMyAdmin erstellen
-+ Lektion 007: Moodle-Übung zum Thema Mysql-Backup via Hilfscontainer erstellen
-+ Lektion 008, 009: Moodle-Übungen entwerfen (siehe letzte Folie Lektion 008)
+- Lektion 006: Moodle-Übung zum Thema MySQL - PHPMyAdmin erstellen
+- Lektion 007: Moodle-Übung zum Thema Mysql-Backup via Hilfscontainer erstellen
+- Lektion 008, 009: Moodle-Übungen entwerfen (siehe letzte Folie Lektion 008)
 - LB 1 erstellen
 
-+ Mini-Projekt (Moodle-Aufgabe 002_mini_compose_projekt): ausführliche Beschreibung und Bewertungsraster für die
+- Mini-Projekt (Moodle-Aufgabe 002_mini_compose_projekt): ausführliche Beschreibung und Bewertungsraster für die
   Dokumentation
 
 Stand Unterlagen: Lektion 15 mit Übungen vorbereitet (AChtung: ab Lektion 10 nochmals Umbau! )

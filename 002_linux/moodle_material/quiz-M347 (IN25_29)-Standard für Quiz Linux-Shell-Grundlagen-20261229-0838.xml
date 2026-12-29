@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<!-- question: 0  -->
+  <question type="category">
+    <category>
+      <text>$module$/top/Standard für Quiz: Linux-Shell-Grundlagen</text>
+    </category>
+    <info format="moodle_auto_format">
+      <text>Standardkategorie für Fragen, die im Kontext 'Quiz: Linux-Shell-Grundlagen' freigegeben sind.</text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+
+<!-- question: 9102052  -->
+  <question type="multichoice">
+    <name>
+      <text>Verzeichnis - Dateien listen</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Führen Sie folgende Kommandos in Ihrer Linux-Shell aus:</p><pre dir="ltr" style="text-align: left;">ls -l</pre><p dir="ltr" style="text-align: left;">Danach:</p><pre dir="ltr" style="text-align: left;">ls -l /etc</pre><p dir="ltr" style="text-align: left;">Was bewirkt das Kommando? Was sehen Sie?<br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">"ls" bedeutet "list", und listet Dateien im aktuellen Verzeichnis oder in angegebenen Verzeichnissen. "ls" kennt noch viele weitere Parameter wie "-l" (für "long", mehr Infos).</p><p dir="ltr" style="text-align: left;">Versuchen Sie "ls --help" für eine ausführliche Dokumentation des Befehls.<br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text>Die Antwort ist richtig.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Die Antwort ist teilweise richtig.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>Die Antwort ist falsch.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">"ls" listet die Dateien im angegebenen oder aktuellen Verzeichnis. "-l" bedeutet "long" und gibt mehr Informationen zu den Files.<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">"ls" bedeutet "list storage" und zeigt die im System installierten Festplatten.<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">"Is", also grosses i, kleines s, bedeutet "Interrupt Save", und unterbricht einen laufenden Speichervorgang<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">"ls" bedeutet "list sockets" und zeigt offene Netzwerk-Ports an.<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">"ls" ist kein Linux-Befehl. Es wird eine Fehlermeldung angezeigt.<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">"ls" ist die Abkürzung für "LoSt", und zeigt verlorene, also kaputte, Dateien an.<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">"ls" ist ein Befehl, um Datei-Links zu erzeugen (Link Symbolic).<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">"ls" erzeugt einen System-Snapshot, auf den mittels "bs" wieder zurückgestellt werden kann.<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102037  -->
+  <question type="multichoice">
+    <name>
+      <text>Verzeichnisbaum</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Was ist der grösste Unterschied vom Windows-Dateisystem / Verzeichnisbaum zum Linux-Dateisystem / Verzeichnisbaum?<br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Feedback:<br>in Linux gibt es den so genannten "Wurzel-Knoten", auch "root-Folder" genannt. Er wird mit "/" adressiert. Windows hat mehrere "Top Levels", nämlich die einzelnen "Drives".<br><br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text>Die Antwort ist richtig.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Die Antwort ist teilweise richtig.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>Die Antwort ist falsch.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Es gibt keinen. Beide funktionieren genau gleich.<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[Windows hat keinen "Top-Level-Folder" (Ordner), sondern einzelne "Drives" wie "C:", "D:" etc.. Linux hat einen einzigen "Top-Level-Folder, "root" genannt, und mit "/" adressiert. Beide kennen aber Dateien und Ordner, und sind hierarchisch aufgebaut.<br>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Windows kennt Ordner und Dateien, Linux nicht: in Linux gibt es nur "inodes".<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102038  -->
+  <question type="multichoice">
+    <name>
+      <text>Verzeichnisbaum untersuchen</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Führen Sie in Ihrem Ubuntu-Container das Kommando<br><br></p><pre>tree -d -L 2 /</pre><p dir="ltr" style="text-align: left;"><br>aus. Was zeigt Ihnen das Programm an?<br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">`<strong>tree</strong>` zeigt grundsätzlich den Dateibaum an, ob mit oder ohne Dateien, und wie tief, kann konfiguriert werden.<br>Das Kommando `tree --help` zeigt Ihnen eine detaillierte Anleitung mit allen Schaltern.<br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text>Die Antwort ist richtig.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Die Antwort ist teilweise richtig.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>Die Antwort ist falsch.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Eine Liste von Dateien im Wurzel-Verzeichnis, welche mind. 2 Zeichen lang sind<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Den Inhalt des Home-Verzeichnis des Benutzers, wenn mind. 2 Dateien vorhanden sind<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Alle Verzeichnisse (ohne Dateien) im Root-Folder (/), bis zu einer Tiefe von 2 Unter-Verzeichnissen<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Die aktuelle Prozessor-Auslastung von max. 2 Prozessoren<br></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102051  -->
+  <question type="shortanswer">
+    <name>
+      <text>apt-Paketmanager</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><strong>apt</strong> ist der Paket-Manager unter debian-basierten Linux-Systmen (Debian, Ubuntu, Mint, ...).<br>Installieren Sie das Paket `<strong>cowsay</strong>` mit apt.<br><br><strong>Wie heisst / heissen die dazu notwendigen Kommandos?</strong><br><br>Nach der Installation sollten Sie folgendes ausführen können:<br><br></p><pre><strong>/usr/games/cowsay 'Mooooh!'</strong></pre>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">In 2 Kommandos:</p><p dir="ltr" style="text-align: left;"></p><pre dir="ltr">apt-get update<br>apt-get install -y cowsay</pre><p dir="ltr" style="text-align: left;">Oder in einem:</p><pre dir="ltr" style="text-align: left;">apt-get update &amp;&amp; apt-get install -y cowsay</pre><p dir="ltr" style="text-align: left;">"&amp;&amp;" ist dabei ein UND-Operator: das 2. Kommando wird nur ausgeführt, wenn das 1. erfolgreich (ohne Fehler) beendete.<br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[apt-get update*&&*apt-get install -y cowsay]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="50" format="moodle_auto_format">
+      <text>apt-get update</text>
+      <feedback format="html">
+        <text><![CDATA[<p dir="ltr" style="text-align: left;">Das ist der erste Teil, damit der Paketcache aktualisiert wird.<br></p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>apt-get install -y cowsay</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>apt-get install cowsay</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102040  -->
+  <question type="shortanswer">
+    <name>
+      <text>Bewegen im Dateibaum 1</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Aktuelles Verzeichnis wechseln:</p><p dir="ltr" style="text-align: left;">Sie möchten in Ihrer Shell in das Verzeichnis '<strong>/home/myuser/myfolder</strong>' wechseln. Wie lautet das korrekte (vollständige)&nbsp; Kommando dazu?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Dazu dient das Kommando "cd" (change directory):<br></p><p dir="ltr" style="text-align: left;">Da wir nicht wissen, wo Sie sich aktuell im Dateibaum befinden, können Sie sich nur mit einer absoluten Angabe bewegen:</p><pre dir="ltr" style="text-align: left;">cd /home/myuser/myfolder<br></pre>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cd /home/myuser/myfolder</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102039  -->
+  <question type="shortanswer">
+    <name>
+      <text>Bewegen im Dateibaum 2</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Sie befinden sich in Ihrer Shell im Folder '<strong>/home/myuser/subfolder1/subfolder2</strong>'. Nun möchten Sie in den eins höheren Ordner, <strong>subfolder1</strong>, wechseln. Wie lautet das korrekte (vollständige) Kommando dazu?<br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Dies erreichen Sie auf 2 Arten mit dem Befehl "cd" (change directory):</p><p dir="ltr" style="text-align: left;"><strong>relativ</strong>: eins höher:</p><pre dir="ltr" style="text-align: left;">cd ..</pre><p dir="ltr" style="text-align: left;"><strong>Absolut</strong>: ganzer Pfad ab Root: <br></p><pre dir="ltr" style="text-align: left;">cd /home/myuser/subfolder1<br></pre>(Achtung: die Antwort-Erkennung ist nicht immer ganz akkurat...)<br>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cd ..</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cd /home/myuser/subfolder1</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102041  -->
+  <question type="shortanswer">
+    <name>
+      <text>Bewegen im Dateibaum 3</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Sie haben eine Shell geöffnet, aber Sie wissen aktuell nicht, in welchem Ordner in der Dateistruktur sie sich befinden.<br>Welches Kommando zeigt Ihnen, wo Sie sich aktuell im Verzeichnisbaum befinden?<br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Dazu dient das Kommando "pwd" (print working directory).<br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>pwd</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102044  -->
+  <question type="shortanswer">
+    <name>
+      <text>Dateien 1</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Sie möchten die Datei /etc/apt/sources.list in Ihr Home-Verzeichnis kopieren. Sie sind eingeloggt als User "agent007" . Wie lautet die Anweisung dazu?<br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Die Anweisung "cp" dient zum Kopieren von Dateien und ganzen Verzeichnisbäumen:</p><p dir="ltr" style="text-align: left;">z.B. so:</p><p dir="ltr" style="text-align: left;">cp cp /etc/apt/sources.list /home/agent007/</p><p dir="ltr" style="text-align: left;">oder auch so:</p><p dir="ltr" style="text-align: left;">cp /etc/apt/sources.list $HOME/sources.list</p><p dir="ltr" style="text-align: left;">$HOME ist dabei eine Umgebungsvariable, welche das Home-Verzeichnis des aktuell eingeloggten Users enthält.<br></p><p dir="ltr" style="text-align: left;">- cp /etc/apt/sources.list $HOME/<br>- cp /etc/apt/sources.list ${HOME}/<br>- cp /etc/apt/sources.list /home/agent007/<br>- cp /etc/apt/sources.list .<br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cp /etc/apt/sources.list $HOME*</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cp /etc/apt/sources.list ${HOME}*</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cp /etc/apt/sources.list /home/agent007*</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102045  -->
+  <question type="shortanswer">
+    <name>
+      <text>Inhalt sichten 1</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Sie möchten den Inhalt der Datei /etc/apt/sources.list auf der Konsole ausgeben / anzeigen (nicht editieren). Wie lautet das / ein Kommando dazu? <br></p><p dir="ltr" style="text-align: left;">(Hinweis: dies kann auf ganz viele Arten gelöst werden: Recherchieren Sie hier die Befehle `less` und `cat`)<br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Wie die Frage schon vermuten lässt, verwenden Sie dazu die Befehle "less" (Anzeigen auf dem Bildschirm) oder "cat" (Ausgeben auf der Konsole), z.B. so:</p><p dir="ltr" style="text-align: left;">- cat /etc/apt/sources.list<br>- less /etc/apt/sources.list</p><p dir="ltr" style="text-align: left;">Kombiniert: Ausgeben mit Paging:<br>- cat /etc/apt/sources.list | less<br><br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cat /etc/apt/sources.list*</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>less /etc/apt/sources.list*</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102046  -->
+  <question type="shortanswer">
+    <name>
+      <text>Inhalt sichten 2</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Sie möchten den Inhalt der Datei /var/log/bootstrap.log ausgeben / anzeigen (nicht editieren). Die Datei hat aber<br>nicht Platz auf einer Bildschirmseite, und Sie möchten alles sehen. Was haben Sie für Möglichkeiten (1 Kommando angeben!)?<br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Auch hier wiederum verwenden Sie cat und oder more / less in verschieden kombinierbaren Versionen:</p><p dir="ltr" style="text-align: left;">- cat /var/log/bootstrap.log | less<br>- less /var/log/bootstrap.log<br>- cat /var/log/bootstrap.log | more<br>- more /var/log/bootstrap.log<br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cat /var/log/bootstrap.log*|*less*</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cat /var/log/bootstrap.log*|*more*</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>less /var/log/bootstrap.log*</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>more /var/log/bootstrap.log*</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102048  -->
+  <question type="shortanswer">
+    <name>
+      <text>Output Redirect 1</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Sie möchten die Ausgabe von `tree -L 2 -d /` nicht auf dem Bildschirm sehen, sondern wollen diese in eine Datei, `filetree.txt`, speichern. Wie lautet das Kommando dazu? Hinweis: `tree` selber kennt KEINE Option, um die Ausgabe in eine Datei zu speichern!<br><br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Linux kann den Output von Programmen "umleiten" (redirection). Dazu dient der Operater "&gt;":</p><p dir="ltr" style="text-align: left;">tree -L 2 -d / &gt; filetree.txt<br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[tree -L 2 -d /*>*filetree.txt]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p dir="ltr" style="text-align: left;">tree -L 2 -d / &gt; filetree.txt</p><p dir="ltr" style="text-align: left;">hier leitet "&gt;" die Standardausgabe des Terminals in die Datei "filetree.txt".<br></p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102049  -->
+  <question type="shortanswer">
+    <name>
+      <text>Piping 1</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Sie möchten die Ausgabe von `tree /` auf dem Bildschirm sehen, die Ausgabe ist aber viel zu lange! Sie möchten alles sehen,<br>und auch Hin- und Herscrollen können. <br></p><p dir="ltr" style="text-align: left;">Wie lautet das vollständige Kommando dazu? (Hinweis: Hier geht es um die Kombination der Befehle `tree` und `less`, aber wie?)</p><p dir="ltr" style="text-align: left;">Stichwort: "Linux Pipes"<br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">"Piping" ist ein sehr wichtiges Konzept: mit dem Pipe-Operator "|" (sieht aus wie eine stehende Röhre) leiten Sie die AUSGABE des linken Befehls in die EINGABE des rechten Befehls: Viele Befehle nehmen Eingaben auch vom son genannten Standard Input entgegen. So können Sie viele Befehle mit dem Pipe-Operator miteinander kombinieren, in dem Sie die Ausgabe des einen als Eingabe des nächsten verwenden. So auch hier:</p><pre dir="ltr" style="text-align: left;">tree / | less</pre><p dir="ltr" style="text-align: left;">Hier gibt "tree /" den ganzen Verzeichnisbaum auf der Konsole aus. Mit "|" leiten wir diese Ausgabe aber an less, welches die Eingabe somit scrollbar anzeigt.<br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>tree*|*less</text>
+      <feedback format="html">
+        <text><![CDATA[<p dir="ltr" style="text-align: left;"></p><p dir="ltr">"Piping" ist ein sehr wichtiges 
+Konzept: mit dem Pipe-Operator "|" (sieht aus wie eine stehende Röhre) 
+leiten Sie die AUSGABE des linken Befehls in die EINGABE des rechten 
+Befehls: Viele Befehle nehmen Eingaben auch vom son genannten Standard 
+Input entgegen. So können Sie viele Befehle mit dem Pipe-Operator 
+miteinander kombinieren, in dem Sie die Ausgabe des einen als Eingabe 
+des nächsten verwenden. So auch hier:</p><pre dir="ltr">tree / | less</pre><p dir="ltr">Hier
+ gibt "tree /" den ganzen Verzeichnisbaum auf der Konsole aus. Mit "|" 
+leiten wir diese Ausgabe aber an less, welches die Eingabe somit 
+scrollbar anzeigt.<br></p><br><p></p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102050  -->
+  <question type="shortanswer">
+    <name>
+      <text>Piping 2 (Advanced)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Das folgende Kommando gibt Ihnen alle Dateien (ohne Verzeichnisse) mit der Dateigrösse aus:<br><br></p><pre>find / -type f -printf "%s %p\n"</pre><p dir="ltr" style="text-align: left;"><br>Erstellen Sie ein Kommando, welches <strong>eine Liste der 10 grössten Dateien mit deren Grösse ausgibt, die grösste zuoberst!</strong><br>Hinweise: Sie benötigen dazu weitere Kommandos: `sort` und `head`: Versuchen Sie dies mit dem `find`-Befehl und Pipes zu kombinieren!</p><p dir="ltr" style="text-align: left;">(Achtung: Hier gibt es verschiedene Lösungen: die Lösungskontrolle ist vermutlich nicht sehr akkurat)<br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Dies ist ein Klassiker: Hier werden verschiedene Kommandos geschickt miteinander kombiniert:</p><p dir="ltr" style="text-align: left;">- find liefert uns die Dateien in gewünschtem Format: %s für die Grösse, %p für den Pfad, \n für eine neue Zeile<br>- sort sortiert Zeilen wahlweise numerisch oder nach Alphabet. Wir möchten numerisch nach Grösse und umgekehrt sortieren<br>- head liefert die ersten n Zeilen des Inputs</p><p dir="ltr" style="text-align: left;">Das kombinieren wir mittels Pipes:<br></p><pre dir="ltr" style="text-align: left;">find / -type f -printf "%s %p\n" | sort -nr | head -n 10</pre><p dir="ltr" style="text-align: left;"><br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[find / -type f -printf "%s %p\n" | sort -nr | head -n 10]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102042  -->
+  <question type="shortanswer">
+    <name>
+      <text>Verzeichnisse 1</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Sie befinden sich in Ihrem Home-Verzeichnis (/home/myuser), und möchten einen Ordner mit Unter-Ordner anlegen:</p><p dir="ltr" style="text-align: left;"><strong>/home/myuser/subfolder1/subfolder2. </strong><br></p><p dir="ltr" style="text-align: left;">Es gibt noch keine Folder in Ihrem Home-Verzeichnis. Wie lautet das <strong>EINE</strong> Kommando, mit dem Sie diese Struktur (Verzeichnis mit Unterverzeichnis) auf einmal erstellen können?</p><p dir="ltr" style="text-align: left;"><br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Dazu dient das Programm mkdir (make directory) mit dem Schalter -p (parents). Sie können dies entweder mit einer relativen oder absoluten Pfadangabe angeben:<br></p><pre>mkdir -p subfolder1/subfolder2</pre><pre dir="ltr" style="text-align: left;">mkdir -p /home/myuser/subfolder1/subfolder2<br></pre>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>mkdir -p subfolder1/subfolder2</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>mkdir -p /home/myuser/subfolder1/subfolder2</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102043  -->
+  <question type="shortanswer">
+    <name>
+      <text>Verzeichnisse 2</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Sie befinden sich in Ihrem Home-Verzeichnis (/home/myuser), und möchten den Ordner "subfolder1" inkl. Inhalt und allfälliger<br>Unter-Ordner löschen. Wie lautet das Kommando dazu?<br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Dazu dient grundsätzlich das Kommando "rm", mit dem Schalter "-r" für rekursiv (benötigt, wenn Sie Folder löschen wollen). -f (force) stellt keine Nachfragen:</p><p dir="ltr" style="text-align: left;">- rm -r subfolder1<br>- rm -rf subfolder1<br>- rm -r /home/myuser/subfolder1<br>- rm -rf /home/myuser/subfolder1<br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>rm -r subfolder1</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>rm -rf subfolder1</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>rm -r /home/myuser/subfolder1</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>rm -rf /home/myuser/subfolder1</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+<!-- question: 9102047  -->
+  <question type="shortanswer">
+    <name>
+      <text>Zählen 1</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Sie möchten wissen, wieviele Zeilen die Datei /var/log/bootstrap.log beinhaltet. Wie lautet das Kommando dazu?<br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">dazu dient "wc" (übersetzt etwa "word count"). wc kann verschiedenste Konstellationen "zählen". Geben Sie "wc --help" für eine ausführliche Liste der Möglichkeiten ein.</p><p dir="ltr" style="text-align: left;">Zum Zählen von Zeilen einer Zeile dient</p><p dir="ltr" style="text-align: left;">wc -l [filename]</p><p dir="ltr" style="text-align: left;">oder in Kombination mit cat und dem pipe-Operator:</p><p dir="ltr" style="text-align: left;">cat [filename] | wc -l<br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>wc -l /var/log/bootstrap.log</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cat /var/log/bootstrap.log*|*wc -l</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+</quiz>

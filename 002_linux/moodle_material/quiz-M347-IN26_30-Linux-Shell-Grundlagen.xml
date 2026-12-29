@@ -1,0 +1,886 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$module$/top/Standard für Quiz: Linux-Shell-Grundlagen</text>
+    </category>
+    <info format="moodle_auto_format">
+      <text>Standardkategorie für Fragen, die im Kontext 'Quiz: Linux-Shell-Grundlagen' freigegeben sind.</text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+
+  <question type="cloze">
+    <name>
+      <text>01 Benutzer und Startverzeichnis</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Starten Sie auf Ihrem Computer einen Ubuntu-Container. <strong>Lassen Sie ihn offen:</strong> Sie brauchen ihn bis und mit Frage 13.</p><pre dir="ltr" style="text-align: left;">docker run --rm -ti ubuntu bash</pre><p dir="ltr" style="text-align: left;">a) Führen Sie im Container <code>whoami</code> aus. Welcher Benutzer sind Sie? {1:SHORTANSWER:=root}</p><p dir="ltr" style="text-align: left;">b) Welches Kommando zeigt Ihnen, in welchem Verzeichnis Sie sich gerade befinden? {1:SHORTANSWER_C:=pwd}</p><p dir="ltr" style="text-align: left;">c) In welchem Verzeichnis befinden Sie sich nach dem Start? {1:SHORTANSWER:=/}</p><p dir="ltr" style="text-align: left;">Hinweis zu b): Der Name ist die Abkürzung von "<strong>p</strong>rint <strong>w</strong>orking <strong>d</strong>irectory".</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Sie sind <code>root</code>, also der Administrator im Container. <code>pwd</code> zeigt das aktuelle Verzeichnis. Nach dem Start ist das hier <code>/</code>, die oberste Ebene des Verzeichnisbaums (Wurzel, engl. "root").</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> die Orientierung im Container und die Angabe des aktuellen Verzeichnisses, z.B. <code>${PWD}</code>.</p>]]></text>
+    </generalfeedback>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+  </question>
+
+  <question type="multichoice">
+    <name>
+      <text>02 Gross- und Kleinschreibung</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Führen Sie im Container beide Kommandos aus:</p><pre dir="ltr" style="text-align: left;">ls /etc
+ls /ETC</pre><p dir="ltr" style="text-align: left;"><code>ls</code> listet den Inhalt eines Verzeichnisses auf. Warum gibt das zweite Kommando einen Fehler aus?</p><p dir="ltr" style="text-align: left;"><strong>Doku:</strong> <a href="https://wiki.ubuntuusers.de/ls/" target="_blank">ls</a></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Linux unterscheidet Gross- und Kleinschreibung: <code>/etc</code> und <code>/ETC</code> sind zwei verschiedene Namen. Windows macht diesen Unterschied normalerweise nicht.</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> Dateinamen und Pfade, z.B. <code>Dockerfile</code> (grosses D).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text>Die Antwort ist richtig.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Die Antwort ist teilweise richtig.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>Die Antwort ist falsch.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Linux unterscheidet Gross- und Kleinschreibung.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>/ETC</code> ist geschützt: Dem Benutzer fehlt die Berechtigung dafür.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>/ETC</code> existiert, aber das Verzeichnis ist im Moment leer.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>ls</code> kann nur ein Verzeichnis pro Sitzung auflisten.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+  <question type="multichoice">
+    <name>
+      <text>03 Relative und absolute Pfade</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Wechseln Sie im Container ins Verzeichnis <code>/var</code>:</p><pre dir="ltr" style="text-align: left;">cd /var</pre><p dir="ltr" style="text-align: left;">Probieren Sie nun <code>cd log</code> aus. Gehen Sie mit <code>cd ..</code> wieder eine Ebene zurück, und probieren Sie <code>cd /log</code> aus. Prüfen Sie jeweils mit <code>pwd</code>, wo Sie sind.</p><p dir="ltr" style="text-align: left;">Welche Aussage stimmt?</p><p dir="ltr" style="text-align: left;"><strong>Doku:</strong> <a href="https://wiki.ubuntuusers.de/cd/" target="_blank">cd</a></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Ein Pfad <strong>mit</strong> <code>/</code> am Anfang ist <strong>absolut</strong>: Er beginnt immer bei der Wurzel. Ein Pfad <strong>ohne</strong> <code>/</code> am Anfang ist <strong>relativ</strong>: Er beginnt im aktuellen Verzeichnis. <code>..</code> bedeutet "eine Ebene höher".</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> die Pfade im Container. Bei Volumes geben Sie diese absolut an, z.B. <code>/var/www/html</code>.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text>Die Antwort ist richtig.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Die Antwort ist teilweise richtig.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>Die Antwort ist falsch.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>cd log</code> führt nach <code>/var/log</code>. <code>cd /log</code> gibt einen Fehler aus.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Beide Kommandos führen nach <code>/var/log</code>.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>cd log</code> gibt einen Fehler aus, weil der <code>/</code> am Anfang fehlt. <code>cd /log</code> führt nach <code>/var/log</code>.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>cd log</code> führt nach <code>/log</code>. <code>cd /log</code> führt nach <code>/var/log</code>.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+  <question type="matching">
+    <name>
+      <text>04 Wichtige Verzeichnisse</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Was liegt in diesen Linux-Verzeichnissen? Ordnen Sie zu.</p><p dir="ltr" style="text-align: left;"><strong>Doku:</strong> <a href="https://wiki.ubuntuusers.de/Verzeichnisstruktur/" target="_blank">Verzeichnisstruktur</a></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Diese Verzeichnisse finden Sie auf fast jedem Linux-System.</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> Volumes und Konfigurationen, z.B. <code>/etc/nginx/nginx.conf</code> (Konfiguration des Webservers nginx) oder <code>/var/lib/mysql</code> (Daten der Datenbank MySQL).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <shuffleanswers>true</shuffleanswers>
+    <correctfeedback format="html">
+      <text>Die Antwort ist richtig.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Die Antwort ist teilweise richtig.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>Die Antwort ist falsch.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <subquestion format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>/etc</code></p>]]></text>
+      <answer>
+        <text>Konfigurationsdateien</text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>/var</code></p>]]></text>
+      <answer>
+        <text>Veränderliche Daten, z.B. Logs und Datenbanken</text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>/root</code></p>]]></text>
+      <answer>
+        <text>Home-Verzeichnis des Benutzers root</text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>/tmp</code></p>]]></text>
+      <answer>
+        <text>Temporäre Dateien</text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text></text>
+      <answer>
+        <text>Installierte Windows-Programme</text>
+      </answer>
+    </subquestion>
+  </question>
+
+  <question type="multichoice">
+    <name>
+      <text>05 Mount Point</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Sie stecken einen USB-Stick mit der Datei <code>foto.jpg</code> ein. Windows gibt ihm einen eigenen Laufwerksbuchstaben, z.B. <code>E:</code>. Die Datei liegt also unter <code>E:\foto.jpg</code>.</p><p dir="ltr" style="text-align: left;">Auf einem Linux-Server wird derselbe Stick unter <code>/mnt/usb</code> eingebunden ("gemountet"). Wie lautet dort der Pfad zur Datei?</p><p dir="ltr" style="text-align: left;"><strong>Doku:</strong> <a href="https://wiki.ubuntuusers.de/mount/" target="_blank">mount</a></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Linux kennt keine Laufwerksbuchstaben. Es gibt nur <strong>einen</strong> Verzeichnisbaum, der bei <code>/</code> beginnt. Ein Datenträger wird an einem Verzeichnis in diesen Baum eingehängt. Dieses Verzeichnis heisst <strong>Mount Point</strong>. Dem Pfad sieht man nicht an, dass die Datei auf einem anderen Datenträger liegt.</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> Volumes. Auch diese werden an einem Verzeichnis im Container eingehängt.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text>Die Antwort ist richtig.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Die Antwort ist teilweise richtig.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>Die Antwort ist falsch.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>/mnt/usb/foto.jpg</code></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>E:/foto.jpg</code></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>/E/foto.jpg</code></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>/foto.jpg</code>, denn der Inhalt eines Sticks liegt immer direkt unter <code>/</code></p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+  <question type="shortanswer">
+    <name>
+      <text>06 Datei schreiben und anzeigen</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Erstellen Sie im Container ein Verzeichnis und darin eine Datei:</p><pre dir="ltr" style="text-align: left;">mkdir /webseite
+cd /webseite
+echo 'Hallo Docker' &gt; index.html</pre><p dir="ltr" style="text-align: left;"><code>echo</code> gibt Text aus. <code>&gt;</code> leitet diese Ausgabe in eine Datei um, statt sie anzuzeigen.</p><p dir="ltr" style="text-align: left;">Mit welchem <strong>vollständigen Kommando</strong> geben Sie nun den Inhalt von <code>index.html</code> auf der Konsole aus? Verwenden Sie <code>cat</code>.</p><p dir="ltr" style="text-align: left;"><strong>Doku:</strong> <a href="https://wiki.ubuntuusers.de/Shell/Umleitungen/" target="_blank">Umleitungen</a>, <a href="https://wiki.ubuntuusers.de/cat/" target="_blank">cat</a></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<pre dir="ltr" style="text-align: left;">cat index.html</pre><p dir="ltr" style="text-align: left;">Oder mit absolutem Pfad:</p><pre dir="ltr" style="text-align: left;">cat /webseite/index.html</pre><p dir="ltr" style="text-align: left;">Achtung: <code>&gt;</code> überschreibt eine bestehende Datei ohne Nachfrage. <code>&gt;&gt;</code> hängt den Text am Ende an.</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> das Prüfen von Konfigurationsdateien im Container und für Backups in eine Datei.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>1</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cat index.html</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cat ./index.html</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>cat /webseite/index.html</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+  <question type="shortanswer">
+    <name>
+      <text>07 Kopieren und löschen</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Kopieren Sie die Datei, und wechseln Sie danach ins oberste Verzeichnis:</p><pre dir="ltr" style="text-align: left;">cp index.html backup.html
+ls -l
+cd /</pre><p dir="ltr" style="text-align: left;">Versuchen Sie nun, das ganze Verzeichnis zu löschen:</p><pre dir="ltr" style="text-align: left;">rm /webseite</pre><p dir="ltr" style="text-align: left;">Das gibt einen Fehler. Welche <strong>Option</strong> braucht <code>rm</code>, damit es ein Verzeichnis samt Inhalt löscht? Geben Sie nur die Option an (mit Bindestrich), und testen Sie sie.</p><p dir="ltr" style="text-align: left;"><strong>Doku:</strong> <a href="https://wiki.ubuntuusers.de/cp/" target="_blank">cp</a>, <a href="https://wiki.ubuntuusers.de/rm/" target="_blank">rm</a></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<pre dir="ltr" style="text-align: left;">rm -r /webseite</pre><p dir="ltr" style="text-align: left;"><code>-r</code> bedeutet "rekursiv": das Verzeichnis mit allem, was darin liegt. <code>-f</code> (force) unterdrückt Nachfragen. <strong>Achtung:</strong> Linux kennt hier keinen Papierkorb. Gelöscht ist gelöscht.</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> das Kopieren von Backups und das Aufräumen in Containern und Images.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>1</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>-r</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>-R</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>-rf</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>-fr</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>-Rf</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>-fR</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>-r -f</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>-f -r</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>--recursive</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>rm -r /webseite</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>rm -rf /webseite</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+  <question type="multichoice">
+    <name>
+      <text>08 Software installieren mit apt</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Ubuntu installiert Software mit dem Paketmanager <code>apt</code>. Versuchen Sie, das Programm <code>curl</code> zu installieren:</p><pre dir="ltr" style="text-align: left;">apt install -y curl</pre><p dir="ltr" style="text-align: left;">Lesen Sie die Fehlermeldung. Warum schlägt die Installation im frischen Container fehl?</p><p dir="ltr" style="text-align: left;"><strong>Doku:</strong> <a href="https://wiki.ubuntuusers.de/apt/apt/" target="_blank">apt</a></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Das Image enthält keine Paketliste, damit es klein bleibt. <code>apt update</code> lädt diese Liste herunter. Erst danach findet <code>apt install</code> das Paket. <code>-y</code> beantwortet die Nachfrage automatisch mit "yes".</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> eigene Images. Im <code>Dockerfile</code> steht darum <code>apt update</code> vor <code>apt install</code>.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text>Die Antwort ist richtig.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Die Antwort ist teilweise richtig.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>Die Antwort ist falsch.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Die Paketliste fehlt noch. Man muss sie zuerst mit <code>apt update</code> herunterladen.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>curl</code> ist für Ubuntu nicht verfügbar, sondern nur für Windows und macOS.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">In einem Container kann man grundsätzlich keine Software installieren.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Dem Benutzer fehlen die Administrator-Rechte für die Installation.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+  <question type="multichoice">
+    <name>
+      <text>09 Kommandos verketten mit &amp;&amp;</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Führen Sie diese beiden Zeilen aus, und vergleichen Sie die Ausgaben:</p><pre dir="ltr" style="text-align: left;">ls /root &amp;&amp; echo Fertig
+ls /gibtsnicht &amp;&amp; echo Fertig</pre><p dir="ltr" style="text-align: left;">Installieren Sie nun <code>curl</code>:</p><pre dir="ltr" style="text-align: left;">apt update &amp;&amp; apt install -y curl</pre><p dir="ltr" style="text-align: left;">Was bewirkt <code>&amp;&amp;</code>?</p><p dir="ltr" style="text-align: left;"><strong>Doku:</strong> <a href="https://wiki.ubuntuusers.de/Shell/Operatoren/" target="_blank">Operatoren</a></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>&amp;&amp;</code> ist ein UND: Das zweite Kommando läuft nur, wenn das erste ohne Fehler beendet wurde. Darum erscheint "Fertig" nur einmal.</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> <code>RUN</code>-Zeilen im <code>Dockerfile</code>, z.B. <code>RUN apt update &amp;&amp; apt install -y git</code>.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text>Die Antwort ist richtig.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Die Antwort ist teilweise richtig.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>Die Antwort ist falsch.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Das zweite Kommando läuft nur, wenn das erste erfolgreich war.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Beide Kommandos laufen gleichzeitig.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Das zweite Kommando läuft nur, wenn das erste einen Fehler hatte.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Das zweite Kommando läuft immer, egal ob das erste erfolgreich war oder nicht.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+  <question type="shortanswer">
+    <name>
+      <text>10 Umgebungsvariablen</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Führen Sie diese Zeilen aus:</p><pre dir="ltr" style="text-align: left;">MODUL=347
+echo $MODUL
+bash -c 'echo $MODUL'</pre><p dir="ltr" style="text-align: left;">Die zweite Zeile zeigt <code>347</code>. Die dritte Zeile startet ein <strong>neues Programm</strong> (eine zweite bash), und dieses kennt den Wert nicht: Die Ausgabe ist leer.</p><p dir="ltr" style="text-align: left;">Mit welchem Kommando machen Sie aus <code>MODUL</code> eine <strong>Umgebungsvariable</strong>, die auch neu gestartete Programme kennen? Testen Sie es mit der dritten Zeile.</p><p dir="ltr" style="text-align: left;"><strong>Doku:</strong> <a href="https://wiki.ubuntuusers.de/Umgebungsvariable/" target="_blank">Umgebungsvariable</a></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<pre dir="ltr" style="text-align: left;">export MODUL
+bash -c 'echo $MODUL'</pre><p dir="ltr" style="text-align: left;">Umgebungsvariablen werden an gestartete Programme weitergegeben. So kann man Programme konfigurieren, ohne eine Datei zu ändern.</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> die Konfiguration von Containern, z.B. das Passwort einer Datenbank mit <code>docker run -e NAME=wert</code>.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>1</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>export</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>export MODUL</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>export MODUL=347</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>export MODUL="347"</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>export MODUL='347'</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+  <question type="shortanswer">
+    <name>
+      <text>11 Skript ausführbar machen</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Erstellen Sie ein kleines Skript, und versuchen Sie, es zu starten:</p><pre dir="ltr" style="text-align: left;">cd /tmp
+echo 'echo Hallo Container' &gt; hallo.sh
+./hallo.sh
+ls -l hallo.sh</pre><p dir="ltr" style="text-align: left;">Sie erhalten <code>Permission denied</code>. <code>ls -l</code> zeigt die Rechte <code>-rw-r--r--</code>: lesen (r) und schreiben (w), aber nicht ausführen (x).</p><p dir="ltr" style="text-align: left;">Mit welchem <strong>vollständigen Kommando</strong> machen Sie <code>hallo.sh</code> ausführbar? Testen Sie es.</p><p dir="ltr" style="text-align: left;"><strong>Doku:</strong> <a href="https://wiki.ubuntuusers.de/Rechte/" target="_blank">Rechte</a>, <a href="https://wiki.ubuntuusers.de/chmod/" target="_blank">chmod</a></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<pre dir="ltr" style="text-align: left;">chmod +x hallo.sh
+./hallo.sh</pre><p dir="ltr" style="text-align: left;"><code>chmod</code> ändert die Rechte einer Datei. <code>+x</code> fügt das Recht zum Ausführen (e<strong>x</strong>ecute) hinzu.</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> eigene Images, z.B. <code>RUN chmod +x /usr/local/bin/composer</code>.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>1</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod +x hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod +x ./hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod +x /tmp/hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod u+x hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod u+x ./hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod u+x /tmp/hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod a+x hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod a+x ./hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod a+x /tmp/hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod ugo+x hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod ugo+x ./hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod ugo+x /tmp/hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 755 hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 755 ./hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 755 /tmp/hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 0755 hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 0755 ./hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 0755 /tmp/hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 744 hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 744 ./hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 744 /tmp/hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 700 hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 700 ./hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 700 /tmp/hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 775 hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 775 ./hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>chmod 775 /tmp/hallo.sh</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="50" format="moodle_auto_format">
+      <text>chmod 777 hallo.sh</text>
+      <feedback format="html">
+        <text><![CDATA[<p dir="ltr" style="text-align: left;">Das funktioniert, aber <code>777</code> erlaubt allen Benutzern auch das Ändern der Datei. Besser: <code>chmod +x hallo.sh</code></p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="50" format="moodle_auto_format">
+      <text>chmod 777 ./hallo.sh</text>
+      <feedback format="html">
+        <text><![CDATA[<p dir="ltr" style="text-align: left;">Das funktioniert, aber <code>777</code> erlaubt allen Benutzern auch das Ändern der Datei. Besser: <code>chmod +x hallo.sh</code></p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="50" format="moodle_auto_format">
+      <text>chmod 777 /tmp/hallo.sh</text>
+      <feedback format="html">
+        <text><![CDATA[<p dir="ltr" style="text-align: left;">Das funktioniert, aber <code>777</code> erlaubt allen Benutzern auch das Ändern der Datei. Besser: <code>chmod +x hallo.sh</code></p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+
+  <question type="multichoice">
+    <name>
+      <text>12 Prozesse im Container</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>ps -e</code> zeigt alle laufenden Prozesse. Führen Sie es im Container aus:</p><pre dir="ltr" style="text-align: left;">ps -e</pre><p dir="ltr" style="text-align: left;">Welcher Prozess hat die Prozess-ID (PID) 1, und was passiert, wenn dieser Prozess endet?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Der Prozess mit der PID 1 ist das Programm, mit dem der Container gestartet wurde, hier <code>bash</code>. Ein Container lebt nur so lange wie dieser Prozess. Darum stoppt der Container, wenn Sie <code>exit</code> eingeben.</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> die Fehlersuche, wenn ein Container gleich nach dem Start wieder stoppt.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text>Die Antwort ist richtig.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Die Antwort ist teilweise richtig.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>Die Antwort ist falsch.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>bash</code>. Wenn dieser Prozess endet, stoppt der Container.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>bash</code>. Wenn dieser Prozess endet, läuft der Container leer weiter.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>ps</code>. Wenn dieser Prozess endet, stoppt der Container.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>docker</code>. Wenn dieser Prozess endet, startet der Container neu.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+  <question type="multichoice">
+    <name>
+      <text>13 Neuer Container, alte Datei?</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Erstellen Sie eine Datei, und verlassen Sie den Container:</p><pre dir="ltr" style="text-align: left;">echo 'wichtig' &gt; /root/notiz.txt
+ls /root
+exit</pre><p dir="ltr" style="text-align: left;">Starten Sie mit demselben Kommando nochmals einen Container, und suchen Sie die Datei:</p><pre dir="ltr" style="text-align: left;">docker run --rm -ti ubuntu bash
+ls /root</pre><p dir="ltr" style="text-align: left;">Ist die Datei noch da? Warum?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"><code>docker run</code> erstellt jedes Mal einen <strong>neuen</strong> Container aus dem Image. Ihre Datei lag nur im alten Container, und dieser wurde wegen <code>--rm</code> beim Beenden gelöscht. Auch <code>curl</code> ist wieder weg.</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> das Verständnis von Volumes: Mit ihnen bleiben Daten erhalten. Mehr dazu in der nächsten Frage.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text>Die Antwort ist richtig.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Die Antwort ist teilweise richtig.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>Die Antwort ist falsch.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Nein. <code>docker run</code> hat einen neuen Container erstellt.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Ja. Beim Beenden speichert der Container alle Dateien im Image.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Nein. Linux löscht das Verzeichnis <code>/root</code> bei jedem <code>exit</code>.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Ja. Es ist derselbe Container.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+  <question type="shortanswer">
+    <name>
+      <text>14 Einen Ordner mounten</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">Wir simulieren einen USB-Stick mit einem Ordner auf Ihrem Computer. Verlassen Sie zuerst den Container mit <code>exit</code>.</p><p dir="ltr" style="text-align: left;"><strong>1. Auf Ihrem Computer</strong> (PowerShell):</p><pre dir="ltr" style="text-align: left;">mkdir usbstick
+echo hallo &gt; usbstick/foto.txt
+docker run --rm -ti -v "${PWD}/usbstick:/mnt/usb" ubuntu bash</pre><p dir="ltr" style="text-align: left;"><strong>2. Im Container:</strong></p><pre dir="ltr" style="text-align: left;">ls /mnt/usb
+touch /mnt/usb/neu.txt
+df -h</pre><p dir="ltr" style="text-align: left;"><code>touch</code> erstellt eine leere Datei. <code>df -h</code> listet die eingebundenen Dateisysteme auf.</p><p dir="ltr" style="text-align: left;"><strong>3.</strong> Schauen Sie den Ordner <code>usbstick</code> auf Ihrem Computer nochmals an. Was ist neu?</p><p dir="ltr" style="text-align: left;"><strong>Frage:</strong> Suchen Sie <code>/mnt/usb</code> in der Ausgabe von <code>df -h</code>. Wie heisst die <strong>Spalte</strong> (Überschrift), die den Mount Point anzeigt?</p><p dir="ltr" style="text-align: left;"><strong>Doku:</strong> <a href="https://wiki.ubuntuusers.de/mount/" target="_blank">mount</a></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;">In der Spalte "Mounted on" steht <code>/mnt/usb</code>: Dort ist Ihr Ordner eingehängt. Die Datei <code>neu.txt</code> erscheint auch auf Ihrem Computer, weil es derselbe Speicherort ist und keine Kopie. Sie bleibt erhalten, auch wenn der Container gelöscht wird.</p><p dir="ltr" style="text-align: left;"><strong>Das brauchen Sie bei Docker für:</strong> Volumes und Bind Mounts (<code>-v</code>).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>Mounted on</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>Mounted-on</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>MountedOn</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>"Mounted on"</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+
+</quiz>

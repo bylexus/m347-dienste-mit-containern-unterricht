@@ -2,18 +2,32 @@
 
 ## Project Overview
 
-This repository contains teaching materials for **M347 - Dienste mit Containern** (Services with Containers), an ICT module focused on Docker and Linux containers. The project uses **reveal.js** for creating presentation slides from HTML templates with Nunjucks templating, Markdown content, and Grunt for build automation.
+This repository (`002_Unterrichtsplanung/`) contains the teaching materials for **M347 - Dienste mit Containern** (Services with Containers), an ICT module about Docker and Linux containers. Presentation slides use **reveal.js**, with HTML templates in **Nunjucks** and Markdown content. **Grunt** does the build automation.
+
+All paths in this file are relative to this directory (the repository root).
 
 **Repository Structure:**
-- `001_start/`, `002_linux/`, `003_netzwerk/`, etc. - Lesson-specific directories
-- Each lesson contains:
+
+- `index.html` - **Jahresplan** (semester plan) with a link to each lesson. It extends `_base_template.html` (no `../`, because it is in the root).
+- `001_start/` … `017_bonus1/` - Lesson directories. Typical content:
   - `planung.md` - Lesson planning document
-  - `unterricht.html` - Presentation slides (Nunjucks templates)
+  - `unterricht.html` - Presentation slides (Nunjucks template)
   - `moodle_material/` or `moodle_unterlagen/` - Student exercise materials
+  - Not all lessons have all files. Examples: `012_lb1/` (exam preparation, no slides), `013_testing_qs/` (only `planung.md`), `014_projektarbeit/` (see below).
+- `014_projektarbeit/` - Project work (LBV 50%): assignment in `moodle_material/`, grading template, grading prompt, student submissions in `Abgaben/`, planning notes. **For the teacher only: excluded from the build.**
 - `_base_template.html` - Base template for all presentations
-- `__prepare/` - Preparatory/draft materials (excluded from builds)
-- `dist/`, `plugin/`, `lib/` - reveal.js framework files
+- `__prepare/` - Preparatory/draft materials (excluded from the build)
+- `Notizen.md` - Personal notes of the teacher (excluded from the build)
+- `dist/`, `plugin/`, `lib/`, `js/` - reveal.js framework files
 - `css/theme/` - Custom theme styling
+- `data/` - Shared assets (e.g. logo in the header)
+
+The parent directory (outside of this repository) contains other material of the module, e.g. the module description and competence matrix (`../004_Unterrichts-Unterlagen/`) and code examples (`../code_projekt_*`).
+
+## Requirements
+
+- Node.js 18 (see `.nvmrc`)
+- `npm install` installs Grunt and the other dependencies
 
 ## Build Commands
 
@@ -22,44 +36,63 @@ This repository contains teaching materials for **M347 - Dienste mit Containern*
 ```bash
 npm start
 # or
-grunt serve
+npx grunt serve
 ```
-Starts a local development server with live reload at `http://localhost:8000`. The server:
+
+Starts a local development server with live reload at `http://localhost:8000` (or the next free port). The server:
+
 - Renders Nunjucks templates on-the-fly
 - Watches for changes in `.html`, `.css`, and `.md` files
-- Auto-reloads browser on file changes
+- Auto-reloads the browser on file changes
 
 ### Production Build
+
 ```bash
 npm run build
 # or
-grunt build
+npx grunt build
 ```
-Creates a production-ready build in `m347-build/` directory:
-1. Cleans previous build artifacts
+
+Creates a static build in the `m347-build/` directory:
+
+1. Deletes `m347-build/` (and old `m347-build-*/` directories)
 2. Renders all Nunjucks templates to static HTML
-3. Copies all assets (excluding node_modules, test files, `__prepare/`, etc.)
+3. Copies all other files. Excluded: `node_modules/`, `test/`, `m347-build*/`, `m347-build.zip`, `__prepare/`, `014_projektarbeit/`, `Notizen.md`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `Gruntfile.js`, `package*.json`, `*.scss`, `css/theme/source/`, dotfiles
+
+The HTML rendering also excludes `__prepare/`, `014_projektarbeit/`, `plugin/`, `test/`, `node_modules/`, `demo.html`, and files that start with `_`.
 
 ### Packaging
+
 ```bash
-grunt package
+npx grunt package
 ```
-Creates a `reveal-js-presentation.zip` archive with all presentation files.
+
+Runs `build`, then packs the content of `m347-build/` into `m347-build.zip`.
 
 ### Clean Build Artifacts
+
 ```bash
-grunt clean:build
+npx grunt clean:build
 ```
-Removes all `m347-build-*/` directories.
+
+Deletes `m347-build/` and old `m347-build-*/` directories.
+
+### Not usable
+
+- The task `pdf` in `Gruntfile.js` has no configuration, and `puppeteer` is not installed. To make a PDF, use the `?print-pdf` query parameter in the browser (see below).
 
 ## Code Style Guidelines
 
 ### HTML/Template Files
 
 **File Structure:**
+
 - All presentation HTML files extend `_base_template.html`
-- Use Nunjucks template syntax: `{% extends "../_base_template.html" %}`
-- Override blocks: `{% block title %}`, `{% block sections %}`
+- The Nunjucks root is the repository root. Lessons use `{% extends "../_base_template.html" %}`, `index.html` uses `{% extends "_base_template.html" %}`.
+- Blocks in the base template:
+  - `{% block title %}` - Browser title (default: project name)
+  - `{% block modulname %}` - Text in the slide header (default: project name)
+  - `{% block sections %}` - The slides
 - Slides use reveal.js sections with Markdown:
 
 ```html
@@ -77,38 +110,40 @@ Content here...
 ```
 
 **Nunjucks Variables:**
-- `{{ project.name }}` - Project name from package.json
-- `{{ webroot }}` - Relative path to repository root (auto-calculated)
+
+- `{{ project.name }}` - Project name from `package.json` (`project.name`)
+- `{{ webroot }}` - Relative path to the repository root (auto-calculated)
 
 **Naming Conventions:**
+
 - Presentation files: `unterricht.html` (standard name for lessons)
 - Planning documents: `planung.md`
-- Exercise materials: `moodle_material/` or `moodle_unterlagen/`
+- Exercise materials: `moodle_material/` (older lessons: `moodle_unterlagen/`)
 - Base template: `_base_template.html`
-- Files starting with `_` are templates/partials
+- Files that start with `_` are templates/partials (not rendered in the build)
 
 ### Markdown Files
 
 **Lesson Planning Structure (`planung.md`):**
+
+The existing files do not all use the same structure. Use this structure for new files (as in the newer lessons):
+
 ```markdown
-# Detailplan Lektion X
-
-## Infrastruktur
-- Technical requirements
-
-## Material
-- Links to resources
+# Lektion X - Title
 
 ## Ziele
 - Learning objectives
 
 ## Detailplan
-| Zeit | Task |
-| ---- | ---- |
-| (time) | Description |
+| Dauer | Task | Sozialform |
+| ----- | ---- | ---------- |
+| (time) | Description | (e.g. Plenum, Einzelarbeit) |
 ```
 
+Optional sections: `## Infrastruktur`, `## Material`, `## Themen`, `## Unterrichts-Ablauf`.
+
 **Exercise Materials (`moodle_material/*/index.md`):**
+
 - Use German language for student-facing content
 - Include clear step-by-step instructions
 - Reference Docker commands, file paths, and configuration examples
@@ -116,49 +151,52 @@ Content here...
 ### File Organization
 
 **Directory Naming:**
-- Lesson directories: `00X_topic_name/` (e.g., `001_start/`, `002_linux/`)
-- Preparatory materials: `__prepare/` prefix
-- Build output: `m347-build/` or `m347-build-YYYY-MM-DD/`
 
-**File Exclusions:**
-Files excluded from builds and version control:
-- `node_modules/`
-- `m347-build*/`
-- `*.zip`
-- `.DS_Store`
-- `Notizen.md` (personal notes)
-- `__prepare/` directory
+- Lesson directories: `NNN_topic_name/` with 3 digits (e.g. `001_start/`, `014_projektarbeit/`)
+- Preparatory materials: `__prepare/`
+- Build output: `m347-build/`, package: `m347-build.zip`
+
+**Ignored by Git (`.gitignore`):**
+
+- `node_modules/`, `m347-build*/`, `*.zip`, `.DS_Store`, `data/`
+- Note: `data/logo-kanton-thurgau.svg` was added before the ignore rule and is still tracked. New files in `data/` are not tracked.
+- `Notizen.md` and `__prepare/` are **tracked** by Git. They are only excluded from the build.
 
 **Slide Features:**
+
 - Markdown parsing via `data-markdown` sections
-- Code highlighting with `github.min.css` theme
+- Code highlighting with the `github.min.css` theme
 - Speaker notes via `plugin/notes`
 - Zoom on Alt+click
-- PDF export via `?print-pdf` query parameter
-
+- PDF export via the `?print-pdf` query parameter
 
 ## Common Tasks
 
 ### Creating a New Lesson
-1. Create directory: `00X_topic_name/`
-2. Copy structure from existing lesson
-3. Create `planung.md` with lesson plan
-4. Create `unterricht.html` extending base template
-5. Add `moodle_material/` subdirectory for exercises
-6. Update lesson with Markdown content in `<section data-markdown>` blocks
+
+1. Create directory: `NNN_topic_name/`
+2. Copy the structure from an existing lesson
+3. Create `planung.md` with the lesson plan
+4. Create `unterricht.html` that extends the base template
+5. Add a `moodle_material/` subdirectory for exercises
+6. Add Markdown content in `<section data-markdown>` blocks
+7. Add the lesson to the Jahresplan in `index.html`
 
 ### Updating Presentations
-1. Edit `unterricht.html` in lesson directory
-2. Save changes (development server auto-reloads)
-3. Test in browser at `http://localhost:8000/00X_topic/unterricht.html`
+
+1. Edit `unterricht.html` in the lesson directory
+2. Save changes (the development server auto-reloads)
+3. Test in the browser at `http://localhost:8000/NNN_topic/unterricht.html`
 
 ### Building for Distribution
-1. Run `grunt build` to generate static files
-2. Output in `m347-build/` directory
-3. Deploy or share build directory
 
-This repository is for teaching Docker/container concepts to ICT students. When modifying content:
-- Use **German language** for student-facing materials
-- Keep technical terms in English where appropriate (e.g., "Docker", "Container")
+1. Run `npx grunt package` (or `npm run build` without zip)
+2. Output: `m347-build/` and `m347-build.zip`
+3. Deploy or share the build directory or zip
+
+This repository is for teaching Docker/container concepts to ICT apprentices (1st year). When you change content:
+
+- Use **German language** for student-facing materials (Swiss spelling: "ss" instead of "ß")
+- Keep technical terms in English where appropriate (e.g. "Docker", "Container")
 - Include practical examples and exercises
 - Reference official Docker documentation where relevant

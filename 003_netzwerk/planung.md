@@ -43,7 +43,7 @@ Netzwerk-Grundlagen für das Verständnis von Container-Diensten kennenlernen
 
 * Sie kennen die grundlegenden Begriffe rund um Netzwerk-Technologien
 * Sie kennen die Begriffe "TCP", "IP", "TCP-Port", "DNS", "Hostname", "Router/Routing" und können diese grob erklären
-* Sie wissen, wie Netzwerk-Dienste  und Clients über TCP/IP miteinander kommunizieren können
+* Sie wissen, wie Netzwerk-Dienste und Clients über TCP/IP miteinander kommunizieren können
 
 
 ## Detailplan
@@ -53,7 +53,7 @@ Netzwerk-Grundlagen für das Verständnis von Container-Diensten kennenlernen
 | 1. Lektion                   | Quiz: von der URL zur Webseite:                                                           |
 | 30min                        | Begriffe und Bilder rund um TCP/IP/Request/Routing etc. verteilen                         |
 | (15min Aufbau, 15min Bespr.) | Schüler bringen diese in eine Reihenfolge für die Leitfrage und erklären diese            |
-|                              | und verbinden diese mit Bildern zu  einem Diagramm                                        |
+|                              | und verbinden diese mit Bildern zu einem Diagramm                                         |
 |                              | 2 Folien als Erklärung TCP/IP                                                             |
 | ---------------------------- | ----------------------------------------------------------------------------------------- |
 | (rest 1. Lektion)            | Übung DNS-Lookup mit dig                                                                  |

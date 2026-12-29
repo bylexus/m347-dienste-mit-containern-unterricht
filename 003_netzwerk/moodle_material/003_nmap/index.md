@@ -25,7 +25,7 @@ Beantworten Sie die Fragen, und geben Sie als Lösung jeweils die Antwort UND da
 
 **Hinweis**: Bei dieser Übung müssen Sie nichts abgeben - sie dient dem Experimentieren.
 
-1. Offene Ports: `nmap` ist ein Netzwerk-Scanner, der ganz unterschiedliche "Dinge" über Netzwerk-Dienste herausfinden kann. Unter anderem kann er bei einen Server "abklappern", welche TCP-Ports geöffnet sind (also hinter welchem TCP-Port ein Programm auf Verbindung wartet).
+1. Offene Ports: `nmap` ist ein Netzwerk-Scanner, der ganz unterschiedliche "Dinge" über Netzwerk-Dienste herausfinden kann. Unter anderem kann er bei einem Server "abklappern", welche TCP-Ports geöffnet sind (also hinter welchem TCP-Port ein Programm auf Verbindung wartet).
 
     Mit `nmap -sT -n -T5 [hostname/IP]` ermittelt nmap die gängigen, offenen TCP-Ports eines Hosts. Ermitteln Sie die offenen Ports von:
 
@@ -36,7 +36,7 @@ Beantworten Sie die Fragen, und geben Sie als Lösung jeweils die Antwort UND da
 
 2. TCP-Ports nutzen / bedienen:
    
-    Sie können TCP-Port-Dienste auch direkt "verbinden", und, wenn Sie das Protokoll kennen, damit Daten austauschen. Gut geeignet dafür ist das HTTP-Protokoll (Web-Requests), da das Protokoll auch Menschen-Les- und Schreibbar ist.
+    Sie können TCP-Port-Dienste auch direkt "verbinden", und, wenn Sie das Protokoll kennen, damit Daten austauschen. Gut geeignet dafür ist das HTTP-Protokoll (Web-Requests), da das Protokoll auch für Menschen les- und schreibbar ist.
 
 	Versuchen Sie, mittels `netcat` den TCP-Port eines HTTP-Servers zu verbinden (Port 80), und dann eine Webseite abzuholen!
 

@@ -52,18 +52,12 @@ module.exports = function(grunt) {
             }
         },
 
+		// Packs the complete build directory (run 'build' first, see task 'package')
 		zip: {
 			bundle: {
-				src: [
-					'index.html',
-					'css/**',
-					'js/**',
-					'lib/**',
-					'images/**',
-					'plugin/**',
-					'**.md'
-				],
-				dest: 'reveal-js-presentation.zip'
+				cwd: builddir + '/',
+				src: [builddir + '/**/*'],
+				dest: builddir + '.zip'
 			}
 		},
 
@@ -98,6 +92,9 @@ module.exports = function(grunt) {
                         '!m347-build.zip',
                         '!Notizen.md',
                         '!__prepare/**',
+                        '!014_projektarbeit/**',
+                        '!AGENTS.md',
+                        '!CLAUDE.md',
                         '!CONTRIBUTING.md',
                         '!Gruntfile.js',
                         '!LICENSE',
@@ -111,7 +108,8 @@ module.exports = function(grunt) {
         },
 
         clean: {
-            build: ['m347-build-*/']
+            // removes the current build dir and old dated build dirs
+            build: [builddir + '/', 'm347-build-*/']
         },
 
         'nunjucks-render': {
@@ -124,6 +122,7 @@ module.exports = function(grunt) {
                     '!demo.html',
                     '!test/**',
                     '!__prepare/**',
+                    '!014_projektarbeit/**',
                     '!plugin/**',
                     '!**/_*.html'
                 ],
@@ -195,8 +194,8 @@ module.exports = function(grunt) {
 	// Default task
 	grunt.registerTask( 'default', [ 'serve' ] );
 
-	// Package presentation to archive
-	grunt.registerTask( 'package', [ 'default', 'zip' ] );
+	// Build and package the build directory as zip archive
+	grunt.registerTask( 'package', [ 'build', 'zip' ] );
 
 	// Serve presentation locally
 	grunt.registerTask( 'serve', [ 'connect', 'watch' ] );

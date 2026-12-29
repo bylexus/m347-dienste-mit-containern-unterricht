@@ -25,7 +25,7 @@ Beantworten Sie die Fragen, und geben Sie als Lösung jeweils die Antwort UND da
 
 3. Wo (geographisch) liegen diese Zwischen-Router, welche Sie in Aufgabe 2 ermittelt haben, und zu welcher Firma gehören sie? Hinweis: Dazu müssen Sie das Internet befragen...
 
-4. Wieviele "Hops" (Router-Pasagen) brauchen Sie, bis Sie bei `www.bztf` landen? Und: Wieviele Hops benötigen Sie, um den PC Ihres Nachbars zu erreichen?
+4. Wieviele "Hops" (Router-Passagen) brauchen Sie, bis Sie bei `www.bztf.ch` landen? Und: Wieviele Hops benötigen Sie, um den PC Ihres Nachbarn zu erreichen?
 
 ### (Lösungen, nicht publizieren:)
 
