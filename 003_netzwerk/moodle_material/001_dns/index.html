@@ -138,7 +138,8 @@
         
         </head>
         <body class="vscode-body vscode-light">
-            <h1 id="übung-zu-dns">Übung zu DNS</h1>
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;,&quot;interactiveEditing&quot;:false}"></span>
+				<h1 id="übung-zu-dns">Übung zu DNS</h1>
 <p><strong>DNS</strong>, das <strong>Domain Name System</strong>, wandelt für uns lesbare Host-Namen (z.B. <code>www.bztf.ch</code>) in IP-Adressen um, sodass IP-Pakete auf den Weg geschickt werden können.</p>
 <p>DNS ist ein weltweit verteiltes System aus DNS-Servern. Mit den entsprechenden Tools können wir dies auch &quot;ausfragen&quot;.</p>
 <h2 id="starten-des-netzwerk-utils-containers">Starten des Netzwerk-Utils-Containers</h2>
@@ -161,45 +162,14 @@ Beantworten Sie die Fragen, und geben Sie als Lösung jeweils die Antwort UND da
 <p>Achtung, Unterschied zu Frage 2:<br>
 welcher DNS-Server hat diese Zuweisung (<a href="http://www.bztf.ch">www.bztf.ch</a> --&gt; IP-Adresse) gespeichert?</p>
 </li>
-<li>
-<p>Welcher Server (IP des Servers) empfängt Mails für die Domain <code>bztf.ch</code> (also z.B. <code>alexander.schenkel@bztf.ch</code>)</p>
-</li>
-<li>
-<p>Wie heissen die 12 &quot;höchsten&quot; Root-DNS-Server?</p>
-</li>
 </ol>
-<h3 id="lösungen-nicht-publizieren">(Lösungen, nicht publizieren:)</h3>
-<ol>
-<li>
-<p>Welche IP-Adresse hat der Host <code>www.bztf.ch</code>?</p>
-<ul>
-<li><code>nslookup www.bztf.ch</code></li>
-</ul>
-</li>
-<li>
-<p>Von welchem DNS-Server erhalten Sie die Information, welche IP-Adresse <code>www.bztf.ch</code> hat?</p>
-<ul>
-<li>im Output von nslookup ist der lokale DNS-Server (docker dns) ersichtlich</li>
-</ul>
-</li>
-<li>
-<p>Achtung, Unterschied zu Frage 2:<br>
-welcher DNS-Server hat diese Zuweisung (<a href="http://www.bztf.ch">www.bztf.ch</a> --&gt; IP-Adresse) gespeichert?</p>
-<ul>
-<li><code>dig +trace www.bztf.ch</code></li>
-</ul>
-</li>
+<h3 id="bonus">Bonus</h3>
+<ol start="4">
 <li>
 <p>Welcher Server (IP des Servers) empfängt Mails für die Domain <code>bztf.ch</code> (also z.B. <code>alexander.schenkel@bztf.ch</code>)</p>
-<ul>
-<li><code>dig bztf.ch MX</code></li>
-</ul>
 </li>
 <li>
-<p>Wie heissen die 12 &quot;höchsten&quot; Root-DNS-Server?</p>
-<ul>
-<li><code>dig . NS +short</code></li>
-</ul>
+<p>Wie heissen die 13 &quot;höchsten&quot; Root-DNS-Server?</p>
 </li>
 </ol>
 

@@ -8,9 +8,10 @@
 
 ## Material
 
-* VS Code: https://code.visualstudio.com/
-* PlantUML mit VS Code: jebbs.plantuml-Plugin
-* PlantUML-Docker, um VS Code-Plugin gleich damit zu verbinden (<https://hub.docker.com/r/plantuml/plantuml-server/>)
+* Papier-Karten für das Einstiegs-Quiz, 2 Sätze (1 pro Gruppe): [web-requests.pdf](./web-requests.pdf) gross ausdrucken, einzeln ausschneiden
+  * Quelle: [web-requests.drawio](./web-requests.drawio), Seite 1: Karten, Seite 2: angeordnetes Diagramm
+* Docker-Image `jonlabelle/network-tools`
+* Moodle-Übungen: `moodle_material/`, Lösungen zu DNS und IP-Routing jeweils in `loesung.md` (nicht publizieren)
 
 ## Ideensammlung
 
@@ -48,27 +49,19 @@ Netzwerk-Grundlagen für das Verständnis von Container-Diensten kennenlernen
 
 ## Detailplan
 
-| Zeit                         | Task                                                                                      |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| 1. Lektion                   | Quiz: von der URL zur Webseite:                                                           |
-| 30min                        | Begriffe und Bilder rund um TCP/IP/Request/Routing etc. verteilen                         |
-| (15min Aufbau, 15min Bespr.) | Schüler bringen diese in eine Reihenfolge für die Leitfrage und erklären diese            |
-|                              | und verbinden diese mit Bildern zu einem Diagramm                                         |
-|                              | 2 Folien als Erklärung TCP/IP                                                             |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| (rest 1. Lektion)            | Übung DNS-Lookup mit dig                                                                  |
-|                              | Übung IP-Routing-Verfolgung mit Traceroute                                                |
-|                              | Übung Port-Inspektion mit nmap                                                            |
-|                              | Übung TCP-Service mit nc (netcat)                                                         |
-|                              | Übung TCP-Service mit nc, 2 Schüler verbinden ihre PCs                                    |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| 2. Lektion                   | Übungen siehe oben                                                                        |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| 5 min vor Schluss            | Zusammenfassung, Wichtig für Sie / für Container: grundlegendes Verständnis TCP/IP, Ports |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| Ende                         |                                                                                           |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-
+| Dauer | Task                                                                                      | Sozialform             |
+| ----- | ----------------------------------------------------------------------------------------- | ---------------------- |
+| 30min | Quiz: von der URL zur Webseite (15min Aufbau, 15min Besprechung):                         | 2 Gruppen, dann Plenum |
+|       | - Begriffe und Bilder rund um TCP/IP/Request/Routing etc. verteilen                       |                        |
+|       | - Schüler bringen diese in eine Reihenfolge für die Leitfrage und erklären diese          |                        |
+|       | - Schüler verbinden diese mit Bildern zu einem Diagramm                                   |                        |
+| 10min | 2 Folien als Erklärung TCP/IP                                                             | Vortrag                |
+| 15min | Übung Chat-Server mit nc (netcat): 2 Schüler verbinden ihre PCs                           | Partnerarbeit          |
+| 30min | Übungen, Bonus-Fragen für Schnelle:                                                       | Einzelarbeit, Moodle   |
+|       | - DNS-Lookup mit dig (Abgabe)                                                             |                        |
+|       | - IP-Routing-Verfolgung mit Traceroute (Abgabe)                                           |                        |
+|       | - Port-Inspektion mit nmap, HTTP-Request mit nc (keine Abgabe)                            |                        |
+| 5min  | Zusammenfassung, Wichtig für Sie / für Container: grundlegendes Verständnis TCP/IP, Ports | Plenum                 |
 
 ## Quiz und Begriffe
 

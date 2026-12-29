@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>L&ouml;sungen - &Uuml;bung zu IP-Routing</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;,&quot;interactiveEditing&quot;:false}"></span>
+				<h1 id="lösungen-übung-zu-ip-routing">Lösungen - Übung zu IP-Routing</h1>
+<p>Nur für die Lehrperson, nicht in Moodle publizieren.</p>
+<ol>
+<li>
+<p>Welche IP-Adresse hat <code>www.bztf.ch</code>? Verwenden Sie zum Beantworten (nur) das Tool <code>ping</code>.</p>
+<ul>
+<li><code>ping www.bztf.ch</code>: Die IP-Adresse steht in der ersten Zeile, auch wenn der Server nicht auf den Ping antwortet.</li>
+</ul>
+</li>
+<li>
+<p>Welche Router &quot;passieren&quot; Ihre IP-Pakete auf dem Weg zu <code>www.sbb.ch</code>?</p>
+<ul>
+<li>Im Container: <code>traceroute -n -I www.sbb.ch</code></li>
+<li>Falls im Container nur Sterne (<code>* * *</code>) erscheinen, in der PowerShell: <code>tracert -d www.sbb.ch</code></li>
+<li>Einzelne Router antworten nicht und erscheinen immer als Sterne.</li>
+</ul>
+</li>
+<li>
+<p>Wieviele &quot;Hops&quot; brauchen Sie bis <code>www.bztf.ch</code>, und wieviele bis zum PC Ihres Nachbarn?</p>
+<ul>
+<li><code>traceroute -n -I www.bztf.ch</code> bzw. <code>tracert -d www.bztf.ch</code>: Anzahl Zeilen bis zum Ziel. Der Wert hängt vom Netzwerk ab.</li>
+<li>PC des Nachbarn, mit <code>tracert -d &lt;IP des Nachbarn&gt;</code> in der PowerShell: 1 Hop, wenn beide PCs im selben Netzwerk sind (kein Router dazwischen).</li>
+<li>Aus dem Container kommt mindestens ein Hop dazu: Das Docker-Netzwerk hat einen eigenen Router (Gateway).</li>
+</ul>
+</li>
+<li>
+<p>Bonus: Wo (geographisch) liegen die Zwischen-Router, und zu welcher Firma gehören sie?</p>
+<ul>
+<li>Geo-IP-Lookup, z.B. <a href="https://iplocation.com/">https://iplocation.com/</a></li>
+<li>Private Adressen (<code>10.x.x.x</code>, <code>172.16.x.x</code> - <code>172.31.x.x</code>, <code>192.168.x.x</code>) gehören zum lokalen Netzwerk und lassen sich nicht nachschlagen.</li>
+</ul>
+</li>
+</ol>
+
+            
+            
+        </body>
+        </html>

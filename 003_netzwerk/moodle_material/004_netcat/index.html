@@ -2,7 +2,7 @@
         <html>
         <head>
             <meta charset="UTF-8">
-            <title>&Uuml;bung - Echo Server</title>
+            <title>&Uuml;bung - Chat-Server</title>
             <style>
 /* From extension vscode.github */
 /*---------------------------------------------------------------------------------------------
@@ -138,27 +138,28 @@
         
         </head>
         <body class="vscode-body vscode-light">
-            <h1 id="übung-echo-server">Übung - Echo Server</h1>
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;,&quot;interactiveEditing&quot;:false}"></span>
+				<h1 id="übung-chat-server">Übung - Chat-Server</h1>
 <p>Für diese Übung müssen Sie sich einen Partner suchen, mit dem Sie zusammen eine TCP-Verbindung aufbauen können:</p>
 <ol>
-<li>Ein Kandidat startet einen Container mit einem TCP-Server auf dem Host-Netzwerk</li>
-<li>ein zweiter Kandidat startet einen Container und baut mittels <code>netcat</code> eine Verbindung als TCP-Client auf</li>
-<li>Dadurch haben Sie einen kleinen &quot;Echo-Server&quot; oder &quot;Chat-Server&quot; gebaut!</li>
+<li>Ein Kandidat startet einen Container mit einem TCP-Server, und macht dessen Port auf dem eigenen PC verfügbar (Port-Mapping)</li>
+<li>ein zweiter Kandidat startet einen Container und baut mittels <code>nc</code> (netcat) eine Verbindung als TCP-Client auf</li>
+<li>Dadurch haben Sie einen kleinen &quot;Chat-Server&quot; gebaut!</li>
 </ol>
 <h2 id="anleitung-für-server-seite">Anleitung für Server-Seite</h2>
 <ol>
 <li>
-<p>Finden Sie Ihre lokale IP-Adresse heraus! (Windows: z.B. mittels <code>netstat /all</code>). Schalten Sie einen ev. laufenden lokalen Firewall ab!</p>
+<p>Finden Sie Ihre lokale IP-Adresse heraus! (Windows: z.B. mittels <code>ipconfig /all</code>). Schalten Sie einen ev. laufenden lokalen Firewall ab!</p>
 </li>
 <li>
 <p>Starten Sie einen Container mit den Network-Tools:</p>
 <p><code>docker run --rm -ti -p 9999:9999 jonlabelle/network-tools bash</code></p>
-<p>Wichtig ist hier vor allem der Schalter <code>-p 9999:0000</code>: Das exponiert den Container-Port 9999 auf Ihrem Host-Port 9999.</p>
+<p>Wichtig ist hier vor allem der Schalter <code>-p 9999:9999</code>: Das exponiert den Container-Port 9999 auf Ihrem Host-Port 9999.</p>
 </li>
 <li>
-<p>Starten Sie den TCP-Echo-Server mit Netcat:</p>
-<p><code>nc -vl 9999</code></p>
-<p>Das startet Netcat, öffnet einen TCP-Port auf 9999, und wartet auf einkommende Daten, welche der Dienst dann einfach wieder retourniert (= echo)</p>
+<p>Starten Sie den TCP-Server mit Netcat:</p>
+<p><code>nc -vlk 9999</code></p>
+<p>Das startet Netcat, öffnet einen TCP-Port auf 9999, und wartet auf eingehende Verbindungen. Empfangene Daten erscheinen in der Konsole, und was Sie eintippen, wird zur Gegenseite geschickt. Der Schalter <code>-k</code> sorgt dafür, dass der Server nach dem Ende einer Verbindung weiterläuft.</p>
 </li>
 </ol>
 <h2 id="anleitung-für-client-seite">Anleitung für Client-Seite</h2>
@@ -171,7 +172,7 @@
 <p><code>docker run --rm -ti jonlabelle/network-tools bash</code></p>
 </li>
 <li>
-<p>Prüfen Sie mittels nmap, ob der gewünsche Port beim Kameraden geöffnet ist:</p>
+<p>Prüfen Sie mittels nmap, ob der gewünschte Port beim Kameraden geöffnet ist:</p>
 <p><code>nmap -sT -p 9999 192.168.xxx.yyy</code></p>
 </li>
 <li>
@@ -179,7 +180,7 @@
 <p><code>nc 192.168.xx.yy 9999</code></p>
 </li>
 </ol>
-<p>Nun haben Sie einen kleinen Chat-/Echo-Server! Tippen Sie in die Konsole, und schauen Sie, was auf der Gegenseite passiert!</p>
+<p>Nun haben Sie einen kleinen Chat-Server! Tippen Sie in die Konsole, und schauen Sie, was auf der Gegenseite passiert!</p>
 
             
             

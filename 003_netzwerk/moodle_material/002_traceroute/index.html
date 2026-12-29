@@ -138,10 +138,11 @@
         
         </head>
         <body class="vscode-body vscode-light">
-            <h1 id="übung-zu-ip-routing">Übung zu IP-Routing</h1>
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;,&quot;interactiveEditing&quot;:false}"></span>
+				<h1 id="übung-zu-ip-routing">Übung zu IP-Routing</h1>
 <p>IP-Pakete werden über verschiedene Router durch ein Netzwerk, durch das Internet, geleitet (&quot;geroutet&quot;). Wir können dieses Routing lokal zumindest bedingt sichtbar machen.</p>
 <h2 id="starten-des-netzwerk-utils-containers">Starten des Netzwerk-Utils-Containers</h2>
-<p>Für diese Übungen benötigen wir DNS-Tools. Diese stellt das Docker-Image <code>jonlabelle/network-tools</code> zur Verfügung.</p>
+<p>Für diese Übungen benötigen wir Netzwerk-Tools. Diese stellt das Docker-Image <code>jonlabelle/network-tools</code> zur Verfügung.</p>
 <p><strong>Starten Sie einen Container dieses Images mit einer Linux-Shell (bash)</strong>:</p>
 <pre><code>docker run --rm -ti jonlabelle/network-tools bash
 </code></pre>
@@ -154,34 +155,17 @@ Beantworten Sie die Fragen, und geben Sie als Lösung jeweils die Antwort UND da
 <p>Welche IP-Adresse hat <code>www.bztf.ch</code>? Verwenden Sie zum Beantworten (nur) das Tool <code>ping</code>.</p>
 </li>
 <li>
-<p>Wenn Sie nun eine TCP/IP-Verbindung zu <code>www.sbb.ch</code> aufbauen (z.B. die Webseite aufrufen), welche Router &quot;passieren&quot; Ihre IP-Pakete, bis sie am Ziel sind? (Hint: Versuchen Sie <code>traceroute</code>)</p>
+<p>Wenn Sie nun eine TCP/IP-Verbindung zu <code>www.sbb.ch</code> aufbauen (z.B. die Webseite aufrufen), welche Router &quot;passieren&quot; Ihre IP-Pakete, bis sie am Ziel sind? (Hint: Versuchen Sie <code>traceroute</code>)<br>
+Falls Sie im Container nur Sterne (<code>* * *</code>) sehen: Verwenden Sie in der <strong>PowerShell</strong> (nicht im Container) das Windows-Kommando <code>tracert</code>.</p>
 </li>
 <li>
-<p>Wo (geographisch) liegen diese Zwischen-Router, welche Sie in Aufgabe 2 ermittelt haben, und zu welcher Firma gehören sie? Hinweis: Dazu müssen Sie das Internet befragen...</p>
-</li>
-<li>
-<p>Wieviele &quot;Hops&quot; (Router-Pasagen) brauchen Sie, bis Sie bei <code>www.bztf</code> landen? Und: Wieviele Hops benötigen Sie, um den PC Ihres Nachbars zu erreichen?</p>
+<p>Wieviele &quot;Hops&quot; (Router-Passagen) brauchen Sie, bis Sie bei <code>www.bztf.ch</code> landen? Und: Wieviele Hops benötigen Sie, um den PC Ihres Nachbarn zu erreichen?</p>
 </li>
 </ol>
-<h3 id="lösungen-nicht-publizieren">(Lösungen, nicht publizieren:)</h3>
-<ol>
-<li>
-<p>Welche IP-Adresse hat <code>www.bztf.ch</code>? Verwenden Sie zum Beantworten (nur) das Tool <code>ping</code>.</p>
-<ul>
-<li><code>ping www.google.ch</code></li>
-</ul>
-</li>
-<li>
-<p>Wenn Sie nun eine TCP/IP-Verbindung zu <code>www.sbb.ch</code> aufbauen (z.B. die Webseite aufrufen), welche Router &quot;passieren&quot; Ihre IP-Pakete, bis sie am Ziel sind? (Hint: Versuchen Sie <code>traceroute</code>)</p>
-<ul>
-<li><code>traceroute -n xxxxx -I</code></li>
-</ul>
-</li>
-<li>
-<p>Wo (geographisch) liegen diese Zwischen-Router, welche Sie in Aufgabe 2 ermittelt haben, und zu welcher Firma gehören sie? Hinweis: Dazu müssen Sie das Internet befragen...</p>
-</li>
+<h3 id="bonus">Bonus</h3>
+<ol start="4">
+<li>Wo (geographisch) liegen diese Zwischen-Router, welche Sie in Aufgabe 2 ermittelt haben, und zu welcher Firma gehören sie? Hinweis: Dazu müssen Sie das Internet befragen...</li>
 </ol>
-<p>--&gt; Geo IP lookup, z.B. <a href="https://iplocation.com/">https://iplocation.com/</a></p>
 
             
             

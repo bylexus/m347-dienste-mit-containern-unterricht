@@ -30,27 +30,8 @@ Beantworten Sie die Fragen, und geben Sie als Lösung jeweils die Antwort UND da
 3. Achtung, Unterschied zu Frage 2:<br> 
    welcher DNS-Server hat diese Zuweisung (www.bztf.ch --> IP-Adresse) gespeichert?
 
-4. Welcher Server (IP des Servers) empfängt Mails für die Domain `bztf.ch` (also z.B. `alexander.schenkel@bztf.ch`)
-
-5. Wie heissen die 12 "höchsten" Root-DNS-Server?
-
-
-
-
-### (Lösungen, nicht publizieren:)
-
-1. Welche IP-Adresse hat der Host `www.bztf.ch`?
-   * `nslookup www.bztf.ch`
-
-2. Von welchem DNS-Server erhalten Sie die Information, welche IP-Adresse `www.bztf.ch` hat?
-	* im Output von nslookup ist der lokale DNS-Server (docker dns) ersichtlich
-
-3. Achtung, Unterschied zu Frage 2:<br> 
-   welcher DNS-Server hat diese Zuweisung (www.bztf.ch --> IP-Adresse) gespeichert?
-   * `dig +trace www.bztf.ch`
+### Bonus
 
 4. Welcher Server (IP des Servers) empfängt Mails für die Domain `bztf.ch` (also z.B. `alexander.schenkel@bztf.ch`)
-   * `dig bztf.ch MX`
 
-5. Wie heissen die 12 "höchsten" Root-DNS-Server?
-   * `dig . NS +short`
+5. Wie heissen die 13 "höchsten" Root-DNS-Server?

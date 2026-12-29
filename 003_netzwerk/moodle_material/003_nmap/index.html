@@ -138,43 +138,44 @@
         
         </head>
         <body class="vscode-body vscode-light">
-            <h1 id="übung-zu-tcp-ports">Übung zu TCP-Ports</h1>
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;,&quot;interactiveEditing&quot;:false}"></span>
+				<h1 id="übung-zu-tcp-ports">Übung zu TCP-Ports</h1>
 <p>TCP-Dienste werden unter so genannten &quot;Ports&quot; (TCP-Ports) angeboten: Ein Programm kann auf einem TCP-Port eine Verbindung zur Verfügung stellen, welche dann über das Netzwerk erreicht werden kann:</p>
 <p>Eine TCP-Anfrage / TCP-Paket wird über IP an einen Dienst-Port geleitet.</p>
 <p>Wir wollen die TCP-Dienste etwas genauer anschauen.</p>
 <h2 id="starten-des-netzwerk-utils-containers">Starten des Netzwerk-Utils-Containers</h2>
-<p>Für diese Übungen benötigen wir DNS-Tools. Diese stellt das Docker-Image <code>jonlabelle/network-tools</code> zur Verfügung.</p>
+<p>Für diese Übungen benötigen wir Netzwerk-Tools. Diese stellt das Docker-Image <code>jonlabelle/network-tools</code> zur Verfügung.</p>
 <p><strong>Starten Sie einen Container dieses Images mit einer Linux-Shell (bash)</strong>:</p>
 <pre><code>docker run --rm -ti jonlabelle/network-tools bash
 </code></pre>
-<p>Danach haben Sie die notwendigen Tools (<code>nmap</code>, <code>netcat</code>) zur Verfügung.</p>
+<p>Danach haben Sie die notwendigen Tools (<code>nmap</code>, <code>nc</code> = netcat) zur Verfügung.</p>
 <h2 id="beantworten-sie-folgende-fragen">Beantworten Sie folgende Fragen</h2>
-<p>Die folgenden Fragen können Sie mit den Tools <code>nmap</code> und <code>netcat</code> beantworten. Informieren Sie sich selbständig via Internet, wie die richtigen Kommandos dazu lauten.
-Beantworten Sie die Fragen, und geben Sie als Lösung jeweils die Antwort UND das zugehörige Kommando in der Moodle-Abgabe ab!</p>
-<p><strong>Hinweis</strong>: Bei dieser Übung müssen Sie nichts abgeben - sie dient dem Experimentieren.</p>
+<p>Die folgenden Fragen können Sie mit den Tools <code>nmap</code> und <code>nc</code> (netcat) beantworten. Informieren Sie sich selbständig via Internet, wie die richtigen Kommandos dazu lauten.
+<strong>Hinweis</strong>: Bei dieser Übung müssen Sie nichts abgeben - sie dient dem Experimentieren.</p>
 <ol>
 <li>
-<p>Offene Ports: <code>nmap</code> ist ein Netzwerk-Scanner, der ganz unterschiedliche &quot;Dinge&quot; über Netzwerk-Dienste herausfinden kann. Unter anderem kann er bei einen Server &quot;abklappern&quot;, welche TCP-Ports geöffnet sind (also hinter welchem TCP-Port ein Programm auf Verbindung wartet).</p>
-<p>Mit <code>nmap -sT -n -T5 [hostname/IP]</code> ermittelt nmap die gängigen, offenen TCP-Ports eines Hosts. Ermitteln Sie die offenen Ports von:</p>
+<p>Offene Ports: <code>nmap</code> ist ein Netzwerk-Scanner, der ganz unterschiedliche &quot;Dinge&quot; über Netzwerk-Dienste herausfinden kann. Unter anderem kann er bei einem Server &quot;abklappern&quot;, welche TCP-Ports geöffnet sind (also hinter welchem TCP-Port ein Programm auf Verbindung wartet).</p>
+<p><strong>Wichtig:</strong> Scannen Sie nur Hosts, für die Sie eine <strong>Erlaubnis</strong> haben! Fremde Server ohne Erlaubnis zu scannen kann rechtliche Folgen haben. Der Host <code>scanme.nmap.org</code> wird von den nmap-Entwicklern extra zum Üben angeboten (max. ein Dutzend Scans pro Tag: machen Sie diesen Scan darum <strong>nur einmal, zu zweit</strong>).</p>
+<p>Mit <code>nmap -sT -n [hostname/IP]</code> ermittelt nmap die gängigen, offenen TCP-Ports eines Hosts. Ermitteln Sie die offenen Ports von:</p>
 <ul>
-<li><code>www.google.ch</code></li>
-<li><code>www.bztf.ch</code></li>
+<li><code>scanme.nmap.org</code></li>
 <li>Ihre lokale IP-Adresse</li>
-<li>Die IP-Adresse Ihres Nachbarn/Ihrer Nachbarin</li>
+<li>Die IP-Adresse Ihres Nachbarn/Ihrer Nachbarin (fragen Sie zuerst um Erlaubnis)</li>
 </ul>
 </li>
 <li>
 <p>TCP-Ports nutzen / bedienen:</p>
-<p>Sie können TCP-Port-Dienste auch direkt &quot;verbinden&quot;, und, wenn Sie das Protokoll kennen, damit Daten austauschen. Gut geeignet dafür ist das HTTP-Protokoll (Web-Requests), da das Protokoll auch Menschen-Les- und Schreibbar ist.</p>
-<p>Versuchen Sie, mittels <code>netcat</code> den TCP-Port eines HTTP-Servers zu verbinden (Port 80), und dann eine Webseite abzuholen!</p>
+<p>Sie können TCP-Port-Dienste auch direkt &quot;verbinden&quot;, und, wenn Sie das Protokoll kennen, damit Daten austauschen. Gut geeignet dafür ist das HTTP-Protokoll (Web-Requests), da das Protokoll auch für Menschen les- und schreibbar ist.</p>
+<p>Versuchen Sie, mittels <code>nc</code> (netcat) den TCP-Port eines HTTP-Servers zu verbinden (Port 80), und dann eine Webseite abzuholen!</p>
 <pre><code># Verbinden auf TCP-Port:
-netcat www.bztf.ch 80
+nc www.bztf.ch 80
 
 # dann können Sie Daten hin- und herschicken:
-GET / http/1.1
-Host: bztf.ch
+GET / HTTP/1.1
+Host: www.bztf.ch
 (2x enter)
 </code></pre>
+<p>Frage: Was antwortet der Server? Erhalten Sie die Webseite? Warum (nicht)?</p>
 <p>Frage: Versuchen Sie dasselbe auf den https-Port (443). Warum klappt dies nicht?</p>
 </li>
 </ol>

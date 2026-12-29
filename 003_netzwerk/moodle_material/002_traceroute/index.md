@@ -4,7 +4,7 @@ IP-Pakete werden über verschiedene Router durch ein Netzwerk, durch das Interne
 
 ## Starten des Netzwerk-Utils-Containers
 
-Für diese Übungen benötigen wir DNS-Tools. Diese stellt das Docker-Image `jonlabelle/network-tools` zur Verfügung.
+Für diese Übungen benötigen wir Netzwerk-Tools. Diese stellt das Docker-Image `jonlabelle/network-tools` zur Verfügung.
 
 **Starten Sie einen Container dieses Images mit einer Linux-Shell (bash)**:
 
@@ -21,22 +21,11 @@ Beantworten Sie die Fragen, und geben Sie als Lösung jeweils die Antwort UND da
 
 1. Welche IP-Adresse hat `www.bztf.ch`? Verwenden Sie zum Beantworten (nur) das Tool `ping`. 
 
-2. Wenn Sie nun eine TCP/IP-Verbindung zu `www.sbb.ch` aufbauen (z.B. die Webseite aufrufen), welche Router "passieren" Ihre IP-Pakete, bis sie am Ziel sind? (Hint: Versuchen Sie `traceroute`)
+2. Wenn Sie nun eine TCP/IP-Verbindung zu `www.sbb.ch` aufbauen (z.B. die Webseite aufrufen), welche Router "passieren" Ihre IP-Pakete, bis sie am Ziel sind? (Hint: Versuchen Sie `traceroute`)<br>
+   Falls Sie im Container nur Sterne (`* * *`) sehen: Verwenden Sie in der **PowerShell** (nicht im Container) das Windows-Kommando `tracert`.
 
-3. Wo (geographisch) liegen diese Zwischen-Router, welche Sie in Aufgabe 2 ermittelt haben, und zu welcher Firma gehören sie? Hinweis: Dazu müssen Sie das Internet befragen...
+3. Wieviele "Hops" (Router-Passagen) brauchen Sie, bis Sie bei `www.bztf.ch` landen? Und: Wieviele Hops benötigen Sie, um den PC Ihres Nachbarn zu erreichen?
 
-4. Wieviele "Hops" (Router-Passagen) brauchen Sie, bis Sie bei `www.bztf.ch` landen? Und: Wieviele Hops benötigen Sie, um den PC Ihres Nachbarn zu erreichen?
+### Bonus
 
-### (Lösungen, nicht publizieren:)
-
-1. Welche IP-Adresse hat `www.bztf.ch`? Verwenden Sie zum Beantworten (nur) das Tool `ping`. 
-   * `ping www.google.ch`
-
-
-2. Wenn Sie nun eine TCP/IP-Verbindung zu `www.sbb.ch` aufbauen (z.B. die Webseite aufrufen), welche Router "passieren" Ihre IP-Pakete, bis sie am Ziel sind? (Hint: Versuchen Sie `traceroute`)
-    * `traceroute -n xxxxx -I`
-
-3. Wo (geographisch) liegen diese Zwischen-Router, welche Sie in Aufgabe 2 ermittelt haben, und zu welcher Firma gehören sie? Hinweis: Dazu müssen Sie das Internet befragen...
-
---> Geo IP lookup, z.B. https://iplocation.com/
-
+4. Wo (geographisch) liegen diese Zwischen-Router, welche Sie in Aufgabe 2 ermittelt haben, und zu welcher Firma gehören sie? Hinweis: Dazu müssen Sie das Internet befragen...
