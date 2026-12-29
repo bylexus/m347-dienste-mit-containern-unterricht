@@ -138,14 +138,16 @@
         
         </head>
         <body class="vscode-body vscode-light">
-            <h1 id="image-vom-dockerhub-in-betrieb-nehmen-http">Image vom Dockerhub in Betrieb nehmen - http</h1>
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;,&quot;interactiveEditing&quot;:false}"></span>
+				<h1 id="image-vom-dockerhub-in-betrieb-nehmen-http">Image vom Dockerhub in Betrieb nehmen - http</h1>
 <p>Der <a href="https://hub.docker.com/">Dockerhub</a> ist die erste Anlaufstelle für fertig konfigurierte <strong>Container-Images</strong>. Sie finden dort Tausende
 von bereits vorkonfigurierten Images, welche Sie nutzen können.</p>
 <p>Wenn Sie <code>docker pull [imagename]</code> oder <code>docker run .... [imagename]</code> ausführen, prüft Docker erst, ob das Image bereits lokal vorhanden ist. Wenn nicht, holt sich Docker das Image (standardmässig) vom Dockerhub.</p>
 <p>Wir probieren dies heute mit einem ganz einfachen Image aus: mit einem Web-Server (dem Apache HTTP-Server), der einfach statische Files (HTML, CSS, Bilder etc...) ausliefern kann.</p>
+<p><strong>Dies ist der Pflichtteil.</strong> Danach können Sie mit der Übung &quot;Image vom Dockerhub in Betrieb nehmen - php&quot; weiterfahren.</p>
 <h2 id="aufgabe">Aufgabe</h2>
 <ul>
-<li>Sie erstellen einen Container, der einen Webserver bereitstellt und danach unter <a href="http://localhost:8000">http://localhost:8000</a> ein Demo-HTML-File ausliefert. <strong>Erstellen Sie selbständig ein kleines HTML-File mit Beispiel-Inhalt!</strong></li>
+<li>Sie erstellen einen Container, der einen Webserver bereitstellt und danach unter <a href="http://localhost:8000">http://localhost:8000</a> ein Demo-HTML-File ausliefert. <strong>Erstellen Sie selbständig ein kleines HTML-File mit Beispiel-Inhalt!</strong> Nennen Sie es <code>index.html</code>: Diese Datei zeigt der Webserver an, wenn die URL keinen Dateinamen enthält.</li>
 <li>Sie verwenden dazu das Image <strong><code>httpd</code></strong> (Apache HTTP Server, <a href="https://hub.docker.com/_/httpd/">https://hub.docker.com/_/httpd/</a>):<br>
 Apache HTTP ist ein leichtgewichtiger Webserver, der statische HTML-Seiten ausliefern kann.</li>
 <li>Machen Sie sich auf der Dockerhub-Seite von httpd schlau, wie / wo Sie den Ordner mit den HTML-Files platzieren müssen</li>
@@ -170,7 +172,7 @@ Infos dazu: <a href="https://hub.docker.com/_/httpd/">https://hub.docker.com/_/h
 Infos dazu: <a href="https://docs.docker.com/engine/reference/commandline/run/#publish">https://docs.docker.com/engine/reference/commandline/run/#publish</a></p>
 </li>
 <li>
-<p>Wie konfigurieren Sie ein Volume Mapping, sodass Ihr lokaler Folder mit der Web-Applikation dem Web-Server zur Verfügung gestellt werden kann?<br>
+<p>Wie konfigurieren Sie einen Bind Mount (Parameter <code>-v</code>), sodass Ihr lokaler Folder mit der Web-Applikation dem Web-Server zur Verfügung gestellt werden kann?<br>
 Infos dazu: <a href="https://docs.docker.com/engine/reference/commandline/run/#volume">https://docs.docker.com/engine/reference/commandline/run/#volume</a></p>
 </li>
 </ul>

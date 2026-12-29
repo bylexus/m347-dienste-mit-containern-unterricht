@@ -201,9 +201,9 @@ docker run -d --name mysql-db \
 **Das folgende Dockerfile erstellt ein PHP-Entwicklungsimage. Ergänzen Sie die fehlenden Anweisungen.**
 
 ```dockerfile
-# Basis-Image: PHP 8.4 mit Apache Webserver
+# Basis-Image: PHP 8.5 mit Apache Webserver
 
-_____________ php:8.4-apache
+_____________ php:8.5-apache
 
 # Ausführen eines Befehls beim Bauen des Images: Installieren von git und unzip mittels apt
 
@@ -239,7 +239,7 @@ _____________ ["httpd-foreground"]
 │                                                          │
 │   ┌─────────────────────────────────────────────────┐   │
 │   │            Container: "php-dev"                  │   │
-│   │            Image: php:8.4-apache                 │   │
+│   │            Image: php:8.5-apache                 │   │
 │   │                                                  │   │
 │   │   Container-Port: 80  ◄──────  Host-Port: 8888  │   │
 │   │                                                  │   │
@@ -280,7 +280,7 @@ _____________:
   # PHP Webserver Service
   webserver:
     # verwendetes Image definieren:
-    _____________: php:8.4-apache
+    _____________: php:8.5-apache
 
     # Port-Mapping:
     _____________:
@@ -435,7 +435,7 @@ A=2, B=4, C=6, D=5, E=1, F=3
 
 **2.2 Dockerfile:**
 ```dockerfile
-FROM php:8.4-apache
+FROM php:8.5-apache
 RUN apt update && apt install -y git unzip
 COPY composer.phar /usr/local/bin/composer
 WORKDIR /var/www/html
@@ -445,7 +445,7 @@ CMD | ENTRYPOINT ["httpd-foreground"]
 
 **2.3 Docker-Befehl:**
 ```
-docker run -d --name php-dev -p 8888:80 -v C:\webprojekt:/var/www/html --network=dev-network php:8.4-apache
+docker run -d --name php-dev -p 8888:80 -v C:\webprojekt:/var/www/html --network=dev-network php:8.5-apache
 
 je 2 Pt für:
 
@@ -467,7 +467,7 @@ services:
   # PHP Webserver Service
   webserver:
     # verwendetes Image definieren:
-    image: php:8.4-apache
+    image: php:8.5-apache
 
     # Port-Mapping:
     ports:

@@ -4,7 +4,7 @@
 
 - Was sind Container? Was ist Docker?
 - Architektur-Übersicht
-- Konzepte: Container, Volumes, Networks, Ports
+- Konzepte: Container, Ports, Bind Mounts (Networks und Volumes nur kurz, Vertiefung in Lektionen 5-7)
 - Docker-Hub, erste Images nutzen (docker run, Management-Kommandos)
 
 ## Ziele
@@ -16,32 +16,38 @@
 
 ## Unterrichts-Ablauf
 
-1. Theorieblock: Container, Docker, Architektur, Konzepte
-2. Praxis: Docker-Hub, bestehende Images laufen lassen:
-   1. getting-started-Docker
+1. Experiment: `httpd`-Container ohne und mit Port Mapping
+2. Theorieblock: Container, Docker, Architektur, Konzepte
+3. Praxis: Docker-Hub, bestehende Images laufen lassen:
+   1. welcome-to-docker, wichtige Kommandos
    2. Apache Web-Server für statische Seite: Schüler sollen
       selber herausfinden, wie ihre Seite von einem Apache-Image angezeigt werden kann:
       - Apache HTTP Image in Betrieb nehmen
-      - Port mapping
-      - lokaler Volume Bind
+      - Port Mapping
+      - Bind Mount
       - Container-Start
    3. Dokumentieren mittels PlantUML-Diagramm
 
+## Material
+
+- Moodle-Übungen: `moodle_material/`, Lösungen jeweils in `loesung.md` und `architektur.puml` (nicht publizieren)
 
 ## Detailplan
 
-xx:yy Ende
-
-Lektion: xx:xx - yy:yy
 Dauer: 90min
 
-| Dauer | Task                                                                                        | Sozform                    |
+| Dauer | Task                                                                                        | Sozialform                 |
 | ----- | ------------------------------------------------------------------------------------------- | -------------------------- |
-| 20min | Einstieg Container, Folien                                                                  | Vortrag                    |
-| 10min | Wichtige Docker-Kommandos anschauen                                                         | Interaktiv, zusammen       |
-| 30min | Moodle-Aufgabe: Erstellen eines Apache-HTTP oder PHP-Containers mit Beispiel-Seite          | Einzelarb, Selbst., Moodle |
+| 10min | Ziele, Experiment: `httpd` ohne / mit `-p 8000:80`. Zuerst vermuten, dann testen            | Partnerarbeit              |
+| 15min | Virtualisierung, Container (Folien, 7min). Danach Vor-/Nachteile VM vs. Container:          | Vortrag, dann Think-Pair-Share |
+|       | zu zweit notieren (5min), mit der Folie vergleichen (3min)                                  |                            |
+| 10min | Docker-Architektur, Ressourcen, Port Mapping (Bezug zum Experiment), Bind Mounts            | Vortrag, mit Schülerfragen |
+| 10min | welcome-to-docker, wichtige Docker-Kommandos: alle tippen mit                               | Interaktiv, zusammen       |
+| 35min | Moodle-Aufgaben, inkl. PlantUML-Diagramm:                                                   | Einzelarbeit, Moodle       |
+|       | - Pflicht: Apache-HTTP-Container mit eigener Seite                                          |                            |
+|       | - Erweiterung: PHP-Container mit Beispiel-Script                                            |                            |
+|       | - Bonus: beide gleichzeitig, Ports 8000 und 8001                                            |                            |
 |       | Schüler erarbeiten Wissen selbständig aus Internet                                          |                            |
-|       | Notwendiges Wissen: Shared Volume, Port mapping, Container-Start                            |                            |
-|       | Dies soll ebenfalls in einem PlantUML-Diagramm aufgezeichnet werden                         |
-| 20min | Review, Aufgabe zusammen besprechen / anschauen                                             | zusammen, interaktiv       |
-|       | Ziel: alle Schüler können eine eigene Seite mit dem http/php-Image als Container definieren |                            |
+|       | Notwendiges Wissen: Bind Mount, Port Mapping, Container-Start                               |                            |
+| 10min | Review: Schüler zeigen und erklären ihre Lösung (Kommando, Diagramm)                        | Plenum                     |
+|       | Ziel: alle Schüler können eine eigene Seite mit dem httpd-Image als Container bereitstellen |                            |

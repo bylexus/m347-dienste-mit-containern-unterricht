@@ -71,7 +71,7 @@ Für das Webroot (`/var/www/html`) nutzen wir einen **Bind Mount** auf ein lokal
 
 ```bash
 mkdir phpprojekt
-docker run -d --name slimtest -ti -p 8888:80 -v "${pwd}/phpprojekt:/var/www/html" php:8.4-apache
+docker run -d --name slimtest -ti -p 8888:80 -v "${pwd}/phpprojekt:/var/www/html" php:8.5-apache
 ```
 
 Volià, schon haben wir unseren Container!

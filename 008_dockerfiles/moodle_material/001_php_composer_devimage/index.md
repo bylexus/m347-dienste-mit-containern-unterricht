@@ -19,7 +19,7 @@ Erstellen Sie einen neuen Ordner, und erstellen Sie dort das File `Dockerfile` (
 ```Dockerfile
 # 
 # Das Basis-Image: Wir starten mit dem bestehenden PHP-Image mit Apache Webserver:
-FROM php:8.4-apache
+FROM php:8.5-apache
 
 # Installieren der notwendigen Pakete:
 RUN apt update

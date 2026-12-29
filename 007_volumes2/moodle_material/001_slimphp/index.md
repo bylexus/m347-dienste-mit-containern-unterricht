@@ -13,10 +13,10 @@ cd phpprojekt
 
 ## Schritt 2: Docker-Container starten
 
-Starten Sie einen neuen Container vom Image `php:8.4-apache` mit einem Bind Mount:
+Starten Sie einen neuen Container vom Image `php:8.5-apache` mit einem Bind Mount:
 
 ```bash
-docker run -d --name slimtest -ti -p 8888:80 -v "${pwd}/phpprojekt:/var/www/html" php:8.4-apache
+docker run -d --name slimtest -ti -p 8888:80 -v "${pwd}/phpprojekt:/var/www/html" php:8.5-apache
 ```
 
 **Erklärung der Parameter:**
@@ -25,7 +25,7 @@ docker run -d --name slimtest -ti -p 8888:80 -v "${pwd}/phpprojekt:/var/www/html
 - `-ti`: Interaktiver Modus (für späteren Zugriff)
 - `-p 8888:80`: Port-Mapping (localhost:8888 → Container:80)
 - `-v "${pwd}/phpprojekt:/var/www/html"`: Bind Mount (lokales Verzeichnis → Container-Webroot)
-- `php:8.4-apache`: Das verwendete Docker-Image
+- `php:8.5-apache`: Das verwendete Docker-Image
 
 ## Schritt 3: Test - Verbindung prüfen
 

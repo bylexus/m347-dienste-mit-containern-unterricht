@@ -19,6 +19,45 @@
 
 <section data-markdown>
 <textarea data-template>
+# <i class="fas fa-flask"></i> Experiment: Webserver im Container
+
+Wir starten einen **Webserver** (Apache HTTP-Server) als Container. Öffnen Sie ein <i class="fas fa-terminal"></i> **Terminal**:
+
+```sh
+PS1> docker run -d --name webserver httpd
+```
+
+<i class="far fa-hand-point-right"></i> **Vorhersage:** Was zeigt der Browser unter <http://localhost:8000>? Notieren Sie Ihre Vermutung, dann testen Sie!
+
+<div class="fragment">
+
+Löschen Sie den Container, und erstellen Sie ihn neu - diesmal mit dem Parameter `-p 8000:80`:
+
+```sh
+PS1> docker stop webserver
+PS1> docker rm webserver
+PS1> docker run -d --name webserver -p 8000:80 httpd
+```
+
+Laden Sie die Seite neu: <http://localhost:8000>
+</div>
+
+<div class="fragment">
+
+<i class="far fa-hand-point-right"></i> **Was hat sich geändert?** Was könnte `8000:80` bedeuten? Besprechen Sie es zu zweit!
+
+Die Erklärung folgt auf den nächsten Folien. Räumen Sie zum Schluss auf:
+
+```sh
+PS1> docker stop webserver
+PS1> docker rm webserver
+```
+</div>
+</textarea>
+</section>
+
+<section data-markdown>
+<textarea data-template>
 # <i class="fas fa-graduation-cap"></i> Virtualisierung
 
 Die grossen Themen, welche die IT in den letzten Jahren beschäftigen, heissen:
@@ -49,10 +88,9 @@ wird vereinfacht, und Abläufe lassen sich automatisieren.
 
 <i class="far fa-hand-point-right"></i> **Frage:** Doch was bedeutet eigentlich **Virtualisierung**?
 
-<div style="display: flex;gap:10;" class="fragment">
-<figure>
+<div style="display: flex;gap:10px;" class="fragment">
+<figure style="flex-shrink: 0">
   <img src="vm_arch.png" width="300">
-  <figcaption>Quelle: https://www.nine.ch/hs-fs/hubfs/Blog/Blog%20Posts/Pictures/Virtual%20machines%20versus%20containers.png?width=640&name=Virtual%20machines%20versus%20containers.png<figcaption>
 </figure>
 
 <div style="flex-grow:1;">
@@ -62,7 +100,7 @@ Hardware wird **emuliert**, das heisst, es wird richtige Hardware **vorgegaukelt
 
 Die darin laufende Software merkt davon nichts: **Die Software meint, sie laufe auf richtiger Hardware**.
 
-Ein so genannter **Hypervisor** (Virtualisierungsschicht) sorgt für die Kommunikation zwischen des auf der Virtualisierung laufenden Betriebssystems und der realen Hardware.
+Ein so genannter **Hypervisor** (Virtualisierungsschicht) sorgt für die Kommunikation zwischen dem auf der Virtualisierung laufenden Betriebssystem und der realen Hardware.
 
 Jedes virtuell laufende Betriebssystem bekommt somit virtuelles RAM, Disk-Space, CPUs, Grafikkarten etc...
 </div>
@@ -92,10 +130,10 @@ Applikationen in kleine "Container":
 <div class="flex-basis-0 flex-grow-1">
 
 * Die Applikation wird normal auf dem Betriebssystem (Linux-Kernel) ausgeführt 
-* Das Betriebssystem limitiert jedoch den Zugriff auf Ressourcen, welche die Applikation nicht zugreifen darf:
+* Das Betriebssystem limitiert jedoch den Zugriff auf Ressourcen, auf welche die Applikation nicht zugreifen darf:
   * Die Applikation sieht nur einen Teil des Filesystems
   * Die Applikation kann nur auf einen abgeschotteten Bereich des Speichers zugreifen
-  * Die Applikation erhält nur eingeschänkte CPU-Ressourcen
+  * Die Applikation erhält nur eingeschränkte CPU-Ressourcen
   * Die Applikation erhält nur Zugriff auf ausgewählte Netzwerk-Ressourcen.
 * Die Applikation läuft jedoch **auf derselben physischen CPU, mit demselben Betriebssystem-Kernel** wie der Host.
 
@@ -108,6 +146,9 @@ Applikationen in kleine "Container":
 Diese Technologie **ist nur auf bestimmten Betriebssystemen möglich**: die Containerisierung ist also eine Technologie, welche zwingend
 an eine Betriebssystem-Technologie gebunden ist. **Die bekannteste Container-Lösung besteht für Linux-Betriebssysteme**.
 
+**Und auf Ihrem Windows-PC?** Linux-Container brauchen einen Linux-Kernel. **Docker Desktop** startet darum im Hintergrund eine kleine
+**Linux-VM**, in der Ihre Container laufen.
+
 </textarea>
 </section>
 
@@ -116,7 +157,9 @@ an eine Betriebssystem-Technologie gebunden ist. **Die bekannteste Container-Lö
 # <i class="fas fa-graduation-cap"></i> Virtuelle Maschinen vs Container
 
 Virtualisierung und Container sind 2 grundverschiedene Technologien, welche beide ihre
-Vor- und Nachteile aufweisen: Welche?<br> **(Frage in die Klasse: tragen wir zusammen)**
+Vor- und Nachteile aufweisen: Welche?
+
+<i class="far fa-hand-point-right"></i> **Zu zweit (5min):** Notieren Sie für beide Technologien je 2 Vorteile und 2 Nachteile. Danach vergleichen wir.
 
 ## Virtuelle Maschinen
 
@@ -137,8 +180,8 @@ Vor- und Nachteile aufweisen: Welche?<br> **(Frage in die Klasse: tragen wir zus
 
 | Vorteile | Nachteile |
 |----------|------------|
-| Portabel (zwischen Container-Runtimes) | Läuft nur auf Linux |
-| Leichtgewichtig (effektiver Ressourcenverbrauch | eingeschränkte Sicherheit (shared resources) |
+| Portabel (zwischen Container-Runtimes) | Linux-Container brauchen einen Linux-Kernel (Windows, macOS: via Linux-VM) |
+| Leichtgewichtig (effektiver Ressourcenverbrauch) | eingeschränkte Sicherheit (shared resources) |
 | Einfach zu warten |  |
 | Einfach zu entwickeln | |
 | Einfach zu deployen | |
@@ -152,41 +195,39 @@ Vor- und Nachteile aufweisen: Welche?<br> **(Frage in die Klasse: tragen wir zus
 # <i class="fas fa-graduation-cap"></i> Container-Architektur - Docker
 
 **Docker** ist die bekannteste Applikation, um "Linux-Container" zu erstellen, verwalten und laufen zu lassen. 
-Docker ist eine so genannte "**Container Runtime**". Docker führt folgende Architektur und Konzepte ein:
-
-<div style="display: flex;gap:10px;">
-<div class="links" style="flex-shrink: 0;">
-<figure>
-<img src="docker_architecture.svg" width="350">
-<figcaption>Architektur<br>Quelle: docker.com</figcaption>
-</figure>
+Docker ist eine so genannte "**Container Runtime**". Docker führt folgende Architektur ein:
 
 <figure>
-<img src="Dockers-Workflow.png" width="350">
-<figcaption>Komponenten<br>Quelle: https://www.interviewbit.com/blog/docker-architecture/</figcaption>
+<img src="docker_architecture.svg" width="620">
+<figcaption>Architektur, Quelle: docker.com</figcaption>
 </figure>
-</div>
 
-<div class="rechts smaller">
-
-* ein **Docker Host** ist die (physische) Linux-Maschine, auf der Images und Container existieren/laufen
+* ein **Docker Host** ist die Linux-Maschine, auf der Images und Container existieren/laufen. Bei Docker Desktop ist das die Linux-VM auf Ihrem PC.
 * ein **Image** ist ein "Behälter", der Ressourcen (Dateien + Config) beinhaltet. Es definiert ebenfalls Metadaten wie Kapazitäten, Abhängigkeiten zu anderen Images, und weitere Komponenten.
   Ein Image ist die Grundlage für daraus erzeugte Container.
 * ein **Container** ist eine Art "Mini-Umgebung", in welcher Ihre Applikationen laufen: Sie basieren auf einem Image, und können nur
-  auf die definierten Ressourcen zugreifen (z.B. Netzwerk, Filesystem, CPUs), der "Rest der Welt", also andere Ressourcen auf dem Host, sind abgeschottet.
+  auf die definierten Ressourcen zugreifen (z.B. Netzwerk, Filesystem, CPUs), der "Rest der Welt", also andere Ressourcen auf dem Host, ist abgeschottet.
 * ein **Client** bedient den Docker-Host mittels einer **API**.
 * Die **Registry** ist eine zentrale Stelle / ein Repository, wo fertig erstellte Images gelagert werden können.
 
-Als Ressourcen können konfiguriert werden:
+</textarea>
+</section>
 
+<section data-markdown>
+<textarea data-template>
+# <i class="fas fa-graduation-cap"></i> Container-Architektur - Ressourcen
+
+Ein Container ist abgeschottet. Wir können ihm aber gezielt **Ressourcen** zuweisen:
+
+* **Ports**: Ein Netzwerk-Port des Containers wird auf dem Host erreichbar gemacht (**Port Mapping**).
 * **Networks**: Docker-Container können nur auf ihnen zugewiesene Netzwerke zugreifen. Docker-Networks sind abgeschottete Netzwerk-Bereiche,
   innerhalb derer sich Container austauschen können.
-* **Volumes**: Disk-Ressourcen, also persistenter Speicher. Dies können sein:
-  * **Docker-Managed Data Volumes**: Von Docker verwaltete Volumes. Das kann lokaler Speicher, aber auch Cloud-Speicher sein.
-  * **Volume Container** sind Container, welche Speicher für andere Container zur Verfügung stellen, z.B. um gemeinsam auf denselben Speicher zuzugreifen
-  * **Directory Mounts**: Host-Verzeichnisse, welche an Container angehängt werden können. Vor allem sinnvoll für z.B. lokale Entwicklungsumgebungen.
-</div>
-</div>
+* **Mounts**: Disk-Ressourcen, also persistenter Speicher. Dies können sein:
+  * **Bind Mounts**: Host-Verzeichnisse, welche an Container angehängt werden können. Vor allem sinnvoll für z.B. lokale Entwicklungsumgebungen.
+  * **Volumes**: Von Docker verwalteter Speicher. Das kann lokaler Speicher, aber auch Cloud-Speicher sein.
+
+**Heute** brauchen wir Port Mappings und Bind Mounts. Networks und Volumes schauen wir in den nächsten Lektionen genauer an.
+
 </textarea>
 </section>
 
@@ -206,7 +247,9 @@ an den Host gestellt werden, welcher dann eine (zuvor konfigurierte) Port-Weiter
   <img src="port_map.png" width="30%" style="flex-grow: 0">
   <div>
 
-Dies passiert beim Erstellen des Containers mittels des `-p` Parameters (siehe nächste Folien).
+Dies passiert beim Erstellen des Containers mittels des `-p` Parameters: `-p [Host-Port]:[Container-Port]`
+
+In unserem Experiment war es `-p 8000:80`: Anfragen an Port 8000 auf dem Host gehen an Port 80 im Container.
   </div>
 </div>
 </textarea>
@@ -214,31 +257,31 @@ Dies passiert beim Erstellen des Containers mittels des `-p` Parameters (siehe n
 
 <section data-markdown>
 <textarea data-template>
-# <i class="fas fa-graduation-cap"></i> Container-Architektur - Volume Binds
+# <i class="fas fa-graduation-cap"></i> Container-Architektur - Bind Mounts
 
 **Container** laufen mit einem eigenen Filesystem: Sie haben grundsätzlich keinen Zugriff auf externe
-Dateien, welche z.B. auf einem Host liegen:
+Dateien, welche z.B. auf einem Host liegen (links).
 
-<img src="no_volume_mount.png" width="40%">
+Wir können aber ein Host-Verzeichnis an einen Container-Pfad **binden** ("**Bind Mount**"): der Container "sieht" dann den Inhalt des
+angehängten Verzeichnisses (rechts):
 
-Wir können aber ein externes **Volume** über einen Container-Pfad **binden** (oder auch "mounting" genannt): der Container "sieht" dann den Inhalt des 
-angehängten Volumes:
-
-<div style="display: flex; gap: 10px">
-  <img src="volume_mount.png" width="40%" style="flex-grow: 0">
-  <div>
-
-So können Host-Verzeichnisse an den Container "überreicht" werden, und beide Systeme (Host, Container) haben Zugriff
-auf dieselben Dateien.
-
-Hier im Beispiel wird ein Host-Verzeichnis "`/webroot`" im Container unter "`/var/www/html`" angehängt.
-
-Dies passiert beim Erstellen des Containers mittels des `-v` Parameters.
-  </div>
+<div class="d-flex gap-10 align-items-start">
+  <img src="no_volume_mount.png" width="480" style="margin: 0">
+  <img src="volume_mount.png" width="480" style="margin: 0">
 </div>
 
-  </div>
-</div>
+Beide Systeme (Host, Container) haben so Zugriff auf dieselben Dateien.
+Dies passiert beim Erstellen des Containers mittels des `-v` Parameters:
+
+```sh
+# Syntax:
+PS1> docker run [.....] -v "[Host-Pfad]:[Container-Pfad]" [.....]
+
+# Beispiel: aktuelles Verzeichnis (PWD) im httpd-Container anhängen:
+PS1> docker run [.....] -v "${PWD}:/usr/local/apache2/htdocs/" httpd
+```
+
+<i class="far fa-hand-point-right"></i> Der Container-Pfad **hängt vom Image ab**: Sie finden ihn in der Beschreibung des Images auf dem Docker Hub.
 </textarea>
 </section>
 
@@ -262,10 +305,10 @@ Wir steigen direkt mit kleinen Beispielen ein: Ziel ist:
 Öffnen Sie ein <i class="fas fa-terminal"></i> **Terminal** und geben Sie folgendes Kommando ein:
 
 ```sh
-docker run -d -p 80:80 docker/getting-started
+docker run -d -p 8088:80 --name welcome docker/welcome-to-docker
 ```
 
-Nach etwas Installation sollten Sie in einem Browser <http://localhost:80/> aufrufen können.
+Nach etwas Installation sollten Sie in einem Browser <http://localhost:8088/> aufrufen können.
 </div>
 <img src="./docker-example.svg" width="350">
 </div>
@@ -274,26 +317,23 @@ Nach etwas Installation sollten Sie in einem Browser <http://localhost:80/> aufr
 **Was passiert hier?**
 
 ```sh
-docker run  [...] docker/getting-started   startet einen neuen Container vom Image 'docker/getting-started'.
+docker run [...] docker/welcome-to-docker
+                                     Startet einen neuen Container vom Image 'docker/welcome-to-docker'.
                                      Gibt es das Image nicht lokal, wird es auf hub.docker.com gesucht
                                      und heruntergeladen. Der Container startet das voreingestellte
                                      Kommando, in diesem Fall wird ein Webserver gestartet.
-      -d                             Started den Container im Hintergrund, sodass Ihre Shell wieder frei ist.
-      -p 80:80                       Netzwerk-Port-Mapping: ein Host-TCP-Port (links) wird auf einen Container-Port (rechts) gemappt:
-                                     Alle Anfragen an Ihren Host-Port (localhost:80 in unserm Fall) werden an den Container-Port
+      -d                             Startet den Container im Hintergrund, sodass Ihre Shell wieder frei ist.
+      --name welcome                 Name des Containers: damit können wir ihn später ansprechen.
+      -p 8088:80                     Netzwerk-Port-Mapping: ein Host-TCP-Port (links) wird auf einen Container-Port (rechts) gemappt:
+                                     Alle Anfragen an Ihren Host-Port (localhost:8088 in unserem Fall) werden an den Container-Port
                                      geleitet.
 ```
 
-Auflisten der laufenden Container:
-
-```
-docker ps
-```
-
-Sie stoppen den Container wieder mit:
+Laufende Container auflisten, und den Container wieder stoppen:
 
 ```sh
-docker stop [container-name]
+docker ps
+docker stop welcome
 ```
 </textarea>
 </section>
@@ -305,48 +345,37 @@ docker stop [container-name]
 ```sh
 # neuen Container erstellen und gleichzeitig starten
 docker run [.... optionen ....] [image-name]
-# bsp:
-docker run -d --name mein-container -p 8000:80 docker/getting-started
 
-# Container stoppen:
+# Container stoppen / gestoppten Container wieder starten:
 docker stop [container-name]
-
-# gestoppten Container wieder starten:
 docker start [container-name]
 
-# Auflisten aller laufenden Container:
+# Auflisten aller laufenden Container / ALLER Container, auch gestoppte:
 docker ps
-
-# Auflisten ALLER Container, auch gestoppte:
 docker ps -a
 
-# Container löschen:
+# Ausgaben (Logs) eines Containers anzeigen:
+docker logs [container-name]
+
+# Kommando in einem laufenden Container ausführen, z.B. eine Shell (beenden mit "exit"):
+docker exec -it [container-name] sh
+
+# (gestoppten) Container löschen:
 docker rm [container-name]
 
-# lokale IMAGES auflisten:
+# Image vom Docker Hub laden, ohne einen Container zu starten / lokale Images auflisten:
+docker pull [image-name]
 docker images
-
-##### Grundsätzlich #####
-
-# Hilfe
-
-docker help [kommando]
 
 # Hilfe zu Kommandos
 docker help [kommando]
-
-# oder:
-https://docs.docker.com/engine/reference/commandline/cli/
-
-### Weiterführende Kommandos ###
-
-# Kommandos rund um Networking:
-docker network ........
-
-# Kommandos rund um Volumes:
-
-docker volume .....
 ```
+
+Weiterführend: `docker network` (Networks), `docker volume` (Volumes)<br>
+Alle Kommandos: <https://docs.docker.com/reference/cli/docker/>
+
+<i class="far fa-hand-point-right"></i> **Probieren Sie es mit dem Container `welcome` aus:** Starten Sie ihn wieder, schauen Sie die Logs an, und öffnen Sie eine Shell darin.
+Was passiert, wenn Sie einen **laufenden** Container löschen wollen? Zuerst vermuten, dann testen!
 </textarea>
 </section>
 
@@ -356,10 +385,11 @@ docker volume .....
 
 **Aufgabe:** 
 
-Sie finden auf **Moodle** zwei Aufgaben zum Thema **Images vom Dockerhub anwenden**. Entscheiden Sie sich für eine Aufgabe, sie sind fast identisch:
+Sie finden auf **Moodle** zwei Aufgaben zum Thema **Images vom Dockerhub anwenden**:
 
-* Container für HTTP-Webserver konfigurieren (statische HTML-Dateien)
-* Container für PHP-HTTP-Webserver konfigurieren (für PHP-Programme)
+1. **Pflicht:** "Image vom Dockerhub in Betrieb nehmen - **http**": Webserver für statische HTML-Dateien
+2. **Erweiterung:** "Image vom Dockerhub in Betrieb nehmen - **php**": Webserver für PHP-Programme
+3. **Bonus:** Betreiben Sie beide Container **gleichzeitig**: http auf Port 8000, php auf Port 8001
 
 Wir besprechen die Aufgabe(n) am Schluss, wenn noch Zeit bleibt.
 

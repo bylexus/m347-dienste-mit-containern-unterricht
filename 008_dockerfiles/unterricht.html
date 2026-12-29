@@ -36,22 +36,23 @@ Zudem sind Docker-Images **schichtbasiert** aufgebaut. Das heisst, dass ein Imag
 Wir können dies an einem Beispiel nachvollziehen:
 
 ```text
-PS1> docker pull php:8.4-apache
-PS1> docker history php:8.4-apache
+PS1> docker pull php:8.5-apache
+PS1> docker history php:8.5-apache
 
-IMAGE          CREATED       CREATED BY                                      SIZE      COMMENT
-28c77fa0a8e1   4 weeks ago   CMD ["apache2-foreground"]                      0B        buildkit.dockerfile.v0
-<missing>      4 weeks ago   EXPOSE map[80/tcp:{}]                           0B        buildkit.dockerfile.v0
-<missing>      4 weeks ago   COPY apache2-foreground /usr/local/bin/ # bu…   1.35kB    buildkit.dockerfile.v0
-<missing>      4 weeks ago   RUN /bin/sh -c docker-php-ext-enable sodium …   17B       buildkit.dockerfile.v0
-<missing>      4 weeks ago   RUN /bin/sh -c docker-php-ext-enable opcache…   23B       buildkit.dockerfile.v0
-<missing>      4 weeks ago   COPY docker-php-ext-* docker-php-entrypoint …   7.22kB    buildkit.dockerfile.v0
-<missing>      4 weeks ago   RUN /bin/sh -c set -eux;   savedAptMark="$(a…   57MB      buildkit.dockerfile.v0
-<missing>      4 weeks ago   COPY docker-php-source /usr/local/bin/ # bui…   587B      buildkit.dockerfile.v0
-<missing>      4 weeks ago   RUN /bin/sh -c set -eux;   savedAptMark="$(a…   14.3MB    buildkit.dockerfile.v0
+IMAGE          CREATED        CREATED BY                                      SIZE      COMMENT
+940f1ceda69b   2 months ago   CMD ["apache2-foreground"]                      0B        buildkit.dockerfile.v0
+<missing>      2 months ago   EXPOSE map[80/tcp:{}]                           0B        buildkit.dockerfile.v0
+<missing>      2 months ago   WORKDIR /var/www/html                           0B        buildkit.dockerfile.v0
+<missing>      2 months ago   COPY apache2-foreground /usr/local/bin/ # bu…   1.35kB    buildkit.dockerfile.v0
+<missing>      2 months ago   STOPSIGNAL SIGWINCH                             0B        buildkit.dockerfile.v0
+<missing>      2 months ago   ENTRYPOINT ["docker-php-entrypoint"]            0B        buildkit.dockerfile.v0
+<missing>      2 months ago   RUN /bin/sh -c docker-php-ext-enable sodium …   17B       buildkit.dockerfile.v0
+<missing>      2 months ago   COPY docker-php-ext-* docker-php-entrypoint …   7.22kB    buildkit.dockerfile.v0
+<missing>      2 months ago   RUN /bin/sh -c set -eux;   savedAptMark="$(a…   65.1MB    buildkit.dockerfile.v0
+<missing>      2 months ago   COPY docker-php-source /usr/local/bin/ # bui…   587B      buildkit.dockerfile.v0
 ... und noch viel mehr! ...
 ```
-Das Image `php:8.4-apache` ist aus diversen weiteren **Image-Schichten** aufgebaut! Jede dieser Zeile repräsentiert ein
+Das Image `php:8.5-apache` ist aus diversen weiteren **Image-Schichten** aufgebaut! Jede dieser Zeile repräsentiert ein
 (sehr kleines bis grosses) Zwischen-Image, welches gegenüber der vorherigen Schicht etwas verändert.
 </div>
 
@@ -143,7 +144,7 @@ Erstellen Sie einen neuen Ordner, und erstellen Sie dort das File `Dockerfile` (
 ```Dockerfile
 # 
 # Das Basis-Image: Wir starten mit dem bestehenden PHP-Image mit Apache Webserver:
-FROM php:8.4-apache
+FROM php:8.5-apache
 
 # Installieren der notwendigen Pakete:
 RUN apt update
